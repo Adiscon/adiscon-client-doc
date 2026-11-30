@@ -11,6 +11,7 @@ Operation and troubleshooting
 .. toctree::
    :maxdepth: 1
 
+   ../shared/faq/v15-maintenance-release-errata
    faq/openssl-cve-impact
    faq/start-program-action-troubleshooting
    faq/config-reload-high-load

@@ -10,6 +10,7 @@ Deployment and licensing
 .. toctree::
    :maxdepth: 1
 
+   ../shared/faq/v15-maintenance-release-errata
    faq/enter-license-information
    faq/printable-manual
    ../shared/faq/remote-administration-and-browser-based-review
