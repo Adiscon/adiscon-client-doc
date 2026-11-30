@@ -1,0 +1,33 @@
+source/eventreporterspecific/faq.rst
+  s_98f76dc8a51c29::t_3d37341cb06781 14
+source/shared/faq/v15-maintenance-release-errata.rst
+  s_98f76dc8a51c29::t_918cdb72d356d3 5-6
+  s_98f76dc8a51c29::t_3d37341cb06781 1-4,7-15,21-26,28,30,34,36,38,40,42,44,46,48,50,52,55,57,59,62,64,67,69,71,82,84,86,88,90,92,94,96,98,100,117,119,121,124,126,128,130,132,134,136,138,141,143,145,149,151,153,155,157,164,167-179
+  s_98f76dc8a51c29::t_ada345603ada7b 162,181-185
+  s_98f76dc8a51c29::t_862c4646907aba 27,29,31-33,35,37,39,41,43,45,47,49,51,53-54,56,58,60-61,63,65-66,68,72-73,83,85,87,89,91,93,95,97,99,118,120,122-123,125,127,129,131,133,135,137,139-140,142,144,146-148,150,152,154,156,158-161,163,165-166
+  s_98f76dc8a51c29::t_227065e5d31fa5 115-116
+  s_98f76dc8a51c29::t_3ebb8ca9a2ec0a 16-20,70,74-80,101-114
+  s_98f76dc8a51c29::t_6edf67a5f50ce6 81,180
+source/mwagentspecific/faq.rst
+  s_98f76dc8a51c29::t_3d37341cb06781 13
+source/rsyslogwaspecific/faq.rst
+  s_98f76dc8a51c29::t_3d37341cb06781 14
+source/winsyslogspecific/faq.rst
+  s_98f76dc8a51c29::t_3d37341cb06781 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "63c175cd31889f837d03ef4f563f739d6bd5ed72",
+  "prompts": {},
+  "sessions": {
+    "s_98f76dc8a51c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ce1-b4d9-76b2-91d6-1275ab9e4e94",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
