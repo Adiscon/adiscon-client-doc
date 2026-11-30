@@ -1,6 +1,6 @@
 # rsyslog Windows Agent documentation
 
-> Canonical documentation for rsyslog Windows Agent 26.11.
+> Canonical documentation for rsyslog Windows Agent 26.12.
 
 ## Event ID reference
 
