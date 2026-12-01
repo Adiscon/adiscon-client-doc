@@ -869,8 +869,9 @@ Act as a maintainer preparing summaries. Generate two outputs:
    - Conventional Commits subject line (<= 72 chars), with an imperative summary
    - Short body (what/why), wrapped at 72 chars
    - Optional bullet list of key edits
-   - Required release-history trailers as described in "Commit messages for
-     release history" below
+   - Include release-history trailers only when the change creates a
+     customer-history entry; follow "Commit messages for release history"
+     below
 ```
 
 ### Shortcut Keywords
@@ -1101,7 +1102,9 @@ share the block.
   characters. Exclude file, class, and function names, issue/PR/ticket numbers,
   test or attack details, codenames, commit hashes, and a module-name prefix.
 - `Severity: critical|high|medium|low` is required for `security` and recommended
-  for `fix`; use Adiscon's product assessment, not an unexamined upstream score.
+  for `fix`; assign it from Adiscon's product assessment, not an unexamined
+  upstream score. The CVSS ranges below are guidance, not hard thresholds.
+  When they differ from the stated impact criteria, apply Adiscon's criteria.
   `critical` means remotely exploitable without authentication, or widespread
   outage or data loss without a workaround (CVSS 9.0–10); `high` means a core
   function or security is severely affected without a reasonable workaround
