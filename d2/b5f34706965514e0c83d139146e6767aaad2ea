@@ -1,0 +1,21 @@
+AGENTS.md
+  s_4581420f8130bb::t_19a4d74c83c3ea 1106-1107
+  s_4581420f8130bb::t_4160864fc5f2e9 1105
+  s_4581420f8130bb::t_f6284cfd5beed4 872-874
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d2b5f34706965514e0c83d139146e6767aaad2ea",
+  "prompts": {},
+  "sessions": {
+    "s_4581420f8130bb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22cc4-0053-7681-8c74-f372465dfa00",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
