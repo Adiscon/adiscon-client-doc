@@ -1,6 +1,6 @@
 # WinSyslog documentation
 
-> Canonical documentation for WinSyslog 26.11.
+> Canonical documentation for WinSyslog 26.12.
 
 ## Event ID reference
 

@@ -866,9 +866,12 @@ Act as a maintainer preparing summaries. Generate two outputs:
    - Risks/notes (breaking changes, follow-ups)
 
 2) Squashed commit message (concise):
-   - Imperative subject line (<= 72 chars)
+   - Conventional Commits subject line (<= 72 chars), with an imperative summary
    - Short body (what/why), wrapped at 72 chars
    - Optional bullet list of key edits
+   - Include release-history trailers only when the change creates a
+     customer-history entry; follow "Commit messages for release history"
+     below
 ```
 
 ### Shortcut Keywords
@@ -1054,6 +1057,87 @@ Your final message must cover the following sections:
 - Focus on information that helps reviewers and future maintainers.
 - Include both successes and any remaining issues in the final response.
 - Do not add task-specific summary files (like `SPHINX_FIXES_SUMMARY.md`); all status updates belong in the final response.
+
+## Commit messages for release history
+
+Every commit landing on `main` or a maintenance branch must use a Conventional
+Commits subject, `<type>(<scope>)!: <summary>`. The scope and `!` are optional;
+use `!` only for an incompatible change. The convention prepares data for
+future release-history, dependency, and CVE
+processing by the Adiscon administration app; the parser and complete import
+are still future work, and imported data requires staff confirmation. Do not
+invent product scope, module keys, versions, severity, CVEs, or release status;
+ask the maintainer when required information cannot be established.
+
+Customer-relevant types are `feat`, `fix`, `security`, `deps`, `perf`,
+`change`, `deprecate`, and `remove`. Internal types are `refactor`, `test`,
+`ci`, `build`, `docs`, `chore`, and `style`. Use `security` for a vulnerability
+fix, including one made through a dependency update; use `deps` or `security`
+when adding, removing, or changing a shipped third-party component.
+
+An internal type such as `docs` creates a customer-history entry only when it
+has a `Release-Note:` trailer. If a documentation change merits such an entry,
+include all required customer-relevant trailers below. Routine documentation
+corrections need no customer-history trailers. A documentation commit does not
+itself establish that a feature, fix, or erratum has been released or approved.
+
+Put trailers in the last paragraph, one `Key: value` per line without blank
+lines within the block. Repeat a key for multiple values, except for the
+explicitly comma-separated product and module lists. Other Git trailers may
+share the block.
+
+- For every customer-relevant entry, include `Products:`, `Modules:`, and
+  `Release-Note:`. `Products:` is a comma-separated list of `winsyslog`,
+  `mwagent`, `eventreporter`, `rsyslog-windows-agent`, or `all` for those four
+  products. This repository also documents rsyslog and SyslogViewer: do not
+  assign their changes to one of these product codes or use `all` to imply
+  they are covered. Ask the maintainer for the correct catalog mapping when
+  needed.
+- `Modules:` is `core` or a comma-separated list of verified product-catalog
+  keys `<kind>:<code>`; kinds are `service`, `action`, `feature`, and `general`,
+  and codes use the exact configuration-definition names. Each module must be
+  offered by at least one named product. Check the catalog at
+  `GET /api/v1/product-catalog/modules/` when needed.
+- `Release-Note:` is one customer-facing English sentence of at most 300
+  characters. Exclude file, class, and function names, issue/PR/ticket numbers,
+  test or attack details, codenames, commit hashes, and a module-name prefix.
+- `Severity: critical|high|medium|low` is required for `security` and recommended
+  for `fix`; assign it from Adiscon's product assessment, not an unexamined
+  upstream score. The CVSS ranges below are guidance, not hard thresholds.
+  When they differ from the stated impact criteria, apply Adiscon's criteria.
+  `critical` means remotely exploitable without authentication, or widespread
+  outage or data loss without a workaround (CVSS 9.0–10); `high` means a core
+  function or security is severely affected without a reasonable workaround
+  (7.0–8.9); `medium` means limited impact or a workaround exists (4.0–6.9);
+  `low` means minor impact, rare conditions, or a cosmetic issue (0.1–3.9).
+  Add one `CVE: CVE-YYYY-NNNN` line per fixed CVE when its ID is known.
+- Include `Fix-Log:` with the repository path when a fix-log entry exists.
+  Otherwise `fix` and `security` require
+  `Errata: required|candidate|not_applicable`. If both are present, their
+  errata values must agree.
+- For each changed shipped component, include
+  `Dependency: <Name>; <old> -> <new>[; purl=<purl>][; relationship=<kind>][; license=<SPDX>]`.
+  Use the established component name and upstream version spelling without a
+  `v`; `none` means absent and `unknown` is only for an unestablishable version.
+  The optional relationship is `bundled` (default), `embedded`, `prerequisite`,
+  or `installer`. Specify an SPDX license for a new third-party component.
+- A subject with `!` requires `BREAKING-CHANGE:` with one English sentence
+  explaining what the customer must do when upgrading.
+
+In release metadata and trailers, use short release versions such as `26.11`
+or `18.4a` without `v`, and four-part short build numbers such as
+`26.10.0.775`; do not use `2026.x` for build numbers in version resources.
+The administration app generates public release-note titles separately.
+Dependency versions follow upstream spelling. A silent rebuild gets a new
+build number and tag; never move an existing tag.
+
+Backport with `git cherry-pick -x` and retain the original trailers. If that is
+not possible, add `Backport-Of: <full 40-character SHA on main>`. Commits
+forming one customer change share the same `Fix-Log:`; without a fix log, only
+the last commit carries the customer trailers and the others use internal
+types. For squash merges, put the trailers in the final squash commit message.
+After committing, inspect the trailer block with
+`git log -1 --format=%B | git interpret-trailers --parse`.
 
 ## 10. Conclusion
 
