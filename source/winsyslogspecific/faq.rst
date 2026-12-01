@@ -11,7 +11,6 @@ Operation and troubleshooting
 .. toctree::
    :maxdepth: 1
 
-   ../shared/faq/v15-maintenance-release-errata
    faq/log-rotation-file-handle-cleanup
    faq/log-rotation-naming-convention
    faq/log-rotation-short-delay

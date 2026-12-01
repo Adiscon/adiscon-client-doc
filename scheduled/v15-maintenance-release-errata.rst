@@ -181,5 +181,13 @@ Related information
 
 .. only:: mwagent
 
-   For MonitorWare Agent, see the Passive Syslog Listener and Syslog Server
-   configuration sections in the product manual.
+   .. only:: html
+
+      For MonitorWare Agent, see the `Passive Syslog Listener <../../mwagentspecific/passivesysloglistener.html>`_
+      and `Syslog server <../../mwagentspecific/syslogserver.html>`_
+      configuration sections in the product manual.
+
+   .. only:: not html
+
+      For MonitorWare Agent, see the Passive Syslog Listener and Syslog server
+      configuration sections in the product manual.
