@@ -1,0 +1,27 @@
+winsyslog-j/conf.py
+  s_79d26ce6af5e48::t_39ee50d1c06a62 90,92
+eventreporter/conf.py
+  s_79d26ce6af5e48::t_39ee50d1c06a62 88,90
+rsyslog/conf.py
+  s_79d26ce6af5e48::t_39ee50d1c06a62 88,90
+mwagent/conf.py
+  s_79d26ce6af5e48::t_39ee50d1c06a62 88,90
+winsyslog/conf.py
+  s_79d26ce6af5e48::t_39ee50d1c06a62 89,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "31de7fe4ebb1d3781eb16329ce67bc5dffb9cb06",
+  "prompts": {},
+  "sessions": {
+    "s_79d26ce6af5e48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a235c8-48ee-7ef1-aafb-5b3411fcb579",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
