@@ -1,0 +1,19 @@
+source/shared/faq/v15-maintenance-release-errata.rst
+  s_98f76dc8a51c29::t_2bbb388f4c4fc6 184-185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1e95960ebc018ce8b5b08073d5e0b983365c763",
+  "prompts": {},
+  "sessions": {
+    "s_98f76dc8a51c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ce1-b4d9-76b2-91d6-1275ab9e4e94",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}

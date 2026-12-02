@@ -1,0 +1,24 @@
+scheduled/v15-maintenance-release-errata.rst
+  s_98f76dc8a51c29::t_821b008eaf2857 184-186,188-191,193
+  s_98f76dc8a51c29::t_2cb3e8ba41ca01 187,192
+scheduled/README.md
+  s_98f76dc8a51c29::t_869fee3f176d73 1-9
+  s_98f76dc8a51c29::t_3f1ba744d2b4d8 10
+  s_98f76dc8a51c29::t_77ccccf395497c 11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c76dce5554e3f2d6f552410a328991f6e15f32d",
+  "prompts": {},
+  "sessions": {
+    "s_98f76dc8a51c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22ce1-b4d9-76b2-91d6-1275ab9e4e94",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}

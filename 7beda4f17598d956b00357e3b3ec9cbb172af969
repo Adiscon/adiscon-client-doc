@@ -1,0 +1,22 @@
+AGENTS.md
+  s_4581420f8130bb::t_8c8cb45b661846 1064-1065
+  s_4581420f8130bb::t_b7626e3aa1cb5f 1060-1062,1066-1104,1110-1138
+  s_4581420f8130bb::t_814e4c49af787a 1063,1105-1109
+  s_4581420f8130bb::t_4d90a41b1e0cc0 869,872-873
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7beda4f17598d956b00357e3b3ec9cbb172af969",
+  "prompts": {},
+  "sessions": {
+    "s_4581420f8130bb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22cc4-0053-7681-8c74-f372465dfa00",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
