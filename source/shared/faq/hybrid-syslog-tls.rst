@@ -8,65 +8,95 @@ Configure hybrid post-quantum TLS for Syslog
 Question
 --------
 
-Do recent reports about RSA require replacing my Syslog certificates, and
-how can I use a hybrid key exchange now?
+What can I configure today to protect Syslog traffic if RSA is broken?
 
 Answer
 ------
 
-Use a hybrid TLS 1.3 key exchange for Syslog messages that need to remain
-confidential for years. Both endpoints must support the same group.
-``X25519MLKEM768`` combines X25519 with ML-KEM-768. You can use it with your
-existing RSA or ECDSA certificates while you plan changes to authentication.
+In response to the December 2026 `joint statement on cryptographic
+advances`_, start with Syslog links that carry sensitive data between
+systems you control.
+
+1. Require TLS 1.3 with ``X25519MLKEM768`` on the link to protect the
+   session keys. The group combines X25519 and ML-KEM-768.
+2. Use ECDSA certificates and an ECDSA trust chain for the link to
+   remove its dependence on RSA for peer authentication. Verify the
+   destination name and keep mutual TLS configured where required.
+
+If replacing certificates will take longer, deploy the hybrid group
+first. This protects session keys while you prepare the certificate
+migration. With an RSA certificate or a trust chain that uses RSA
+signatures, a practical RSA break could still let an attacker
+impersonate a peer on new connections.
 
 Details
 -------
 
-The December 2026 `joint statement on cryptographic advances`_ calls for
-faster migration. It does not report a practical break of RSA. If RSA
-factorization becomes practical, an attacker could derive an RSA certificate's
-private key and impersonate that endpoint in new connections. That alone
-would not recover the session keys of previously recorded connections that
-used ephemeral elliptic-curve key exchange. ML-KEM does not rely on
-factoring. The hybrid group protects the key exchange. A connection using
-an RSA or ECDSA certificate still relies on that certificate algorithm and
-its trust chain for authentication. Plan a separate migration to
-post-quantum signatures, and verify certificate support on both peers
-and across the trust chain.
+The joint statement calls for faster migration and does not report a
+practical break of RSA. If RSA factorization becomes practical, an
+attacker could derive an RSA private key. That result alone would not
+recover session keys from recorded connections that used ephemeral
+elliptic-curve key exchange. ML-KEM and ECDSA do not rely on RSA
+factorization. ECDSA is a step for the RSA scenario. For protection
+against a future quantum attack on authentication, plan a separate
+migration to post-quantum signatures that your peers and certificate
+infrastructure can verify.
 
-This procedure applies to **Syslog Forwarding** over TCP with TLS on
-versions 26.07 and later that bundle OpenSSL 3.5. It also applies on the
-18.4a/18.4b WinSyslog, 15.4a/15.4b MonitorWare Agent, 19.4a/19.4b
-EventReporter, and 8.4a/8.4b rsyslog Windows Agent maintenance releases.
-The original WinSyslog 18.4 with no letter suffix uses OpenSSL 3.2 and
-does not support this group.
+Use release 26.11 or later with OpenSSL 3.5 for this procedure. On the
+maintenance lines, use WinSyslog 18.4b, MonitorWare Agent 15.4b,
+EventReporter 19.4b, or rsyslog Windows Agent 8.4b or a later maintenance
+build with the same capabilities. These releases include the destination
+certificate and identity checks used in the forwarding steps below.
+Some earlier releases support the hybrid group. Update those releases
+before relying on this procedure for peer authentication.
+
+These steps apply to **Syslog Forwarding** over TCP with TLS. DTLS,
+RELP, and HTTPS use separate settings. HTTPS connections handled by
+Windows depend on its TLS provider and policy.
 
 .. only:: winsyslog or winsyslog_j or mwagent or rsyslog
 
-   You can also apply the procedure to the **Syslog Listener** in products
-   and editions that provide it. In rsyslog Windows Agent, the listener
-   is available in the Enterprise and Trial editions.
-
-DTLS, RELP, and HTTPS use separate settings. In particular, HTTPS
-connections handled by Windows depend on its TLS provider and policy.
+   Apply the listener steps to **Syslog Listener** where it is
+   available. In rsyslog Windows Agent, it is available in the
+   Enterprise and Trial editions.
 
 Action path
 -----------
 
-1. **Keep existing devices connected.** Enable TCP with TLS and allow
-   TLS 1.3. OpenSSL 3.5 offers the hybrid group by default on the sending
-   side. Leave the default groups in place if older peers must continue
-   to connect. Review any existing ``Curves`` or ``Groups`` entry, since
-   it replaces the default group list. A successful connection in this
-   mode may use a classical group.
+1. **Prepare the certificates and trust settings.** Obtain an ECDSA
+   server certificate, for example with a P-256 key, whose subject
+   alternative name matches the DNS name or IP address configured in
+   the forwarding action. Use ECDSA signatures on the issued
+   certificates and ECDSA keys for the issuing and trusted CA
+   certificates. An ECDSA server certificate signed by an RSA CA
+   still leaves an RSA dependency.
 
-2. **Require the hybrid group on a link you control.** Set a minimum of
-   TLS 1.3 and allow only ``X25519MLKEM768``. Configure the peer to support
-   that group. Use **Use OpenSSL configuration commands** in the advanced
-   TLS settings. For a configuration file, add the following inside the
-   existing action or service block. Merge the two entries with any
-   existing ``tlsconfigcommands`` group, update the count, and remove any
-   conflicting protocol or group settings.
+   In the forwarding action, enable TCP with TLS, select **Use
+   Certificate** as the TLS mode, and set **CA PEM** to a file containing only the
+   intended ECDSA CA certificates. Use the actual destination name from the
+   certificate. For mutual TLS, configure the forwarding action's
+   **Certificate PEM** and **Key PEM** with its ECDSA client
+   certificate and matching private key.
+
+   .. only:: winsyslog or winsyslog_j or mwagent or rsyslog
+
+      On the Syslog Listener, set **Certificate PEM** and **Key PEM**
+      to the ECDSA server certificate and matching private key.
+      Include the intermediate certificates the sender needs in the
+      server certificate file. For mutual TLS, set the listener's
+      **CA PEM** to a file containing only the intended ECDSA CA
+      certificates and use
+      **x509/name** with the expected client names. Set
+      ``nTLSLegacyPeerNameMatch`` and ``nTLSAllowExpiredCerts`` to
+      ``0`` to require name matching and reject expired client
+      certificates.
+
+2. **Require the hybrid group.** In the advanced TLS settings, enable
+   **Use OpenSSL configuration commands**. For a configuration file,
+   add the following inside the existing action or service block.
+   Merge the two entries with any existing ``tlsconfigcommands``
+   group, update the count, and remove conflicting protocol or group
+   settings.
 
    .. code-block:: text
 
@@ -78,33 +108,43 @@ Action path
           $szConfigurationValue_2 X25519MLKEM768
       }
 
-   ``Curves`` is the OpenSSL alias for ``Groups``. These settings require
-   the hybrid key exchange without changing certificate authentication.
-   Keep the CA and peer identity checks for the connection.
+   ``Curves`` is an alias for ``Groups``. Configure the peer to allow
+   TLS 1.3 and the same group. If an older peer must stay connected,
+   retain the default group list for that link until the peer is
+   upgraded. A link using the defaults can still negotiate a
+   classical group.
 
-3. **Check the settings and the handshake.** After applying the settings,
-   review the service debug log and confirm both configuration commands
-   succeeded. The forwarding action can continue if a command fails.
-   Send a test message over the actual link and confirm delivery. For
-   the forwarding action, use a test receiver that can report the
-   negotiated group or accept only that group.
+   .. only:: winsyslog or winsyslog_j or mwagent or rsyslog
 
-.. only:: winsyslog or winsyslog_j or mwagent or rsyslog
+      On the listener, set ``nTLSFailOnConfigCommandError`` to ``1``
+      so invalid TLS commands prevent TLS from starting.
 
-   On the listener, set ``nTLSFailOnConfigCommandError`` to ``1`` to
-   reject invalid TLS settings. From a test client with OpenSSL 3.5 or
-   later, connect to the listener using its real DNS name and trusted CA.
+3. **Verify the live link before relying on it.** Review the service
+   debug log to confirm both commands succeeded. The forwarding
+   action can continue when a command fails. Send a test message over
+   the actual link and confirm delivery. For the forwarding action,
+   use a test receiver that reports the negotiated group or accepts
+   only that group. Confirm the peer presents the intended ECDSA
+   certificate and chain. For mutual TLS, check both chains. Inspect
+   each certificate in the active chain, including the trust anchor,
+   to verify that its public key and issuer signature use ECDSA.
 
-   .. code-block:: text
+   .. only:: winsyslog or winsyslog_j or mwagent or rsyslog
 
-      openssl s_client -connect logs.example.net:6514 -servername logs.example.net -verify_hostname logs.example.net -CAfile ca.pem -verify_return_error -tls1_3 -groups X25519MLKEM768 -brief
+      From a test client with OpenSSL 3.5 or later, connect to the
+      listener with its real DNS name and the intended ECDSA CA file.
 
-   Add ``-cert`` and ``-key`` with the test client's certificate and key
-   if the listener requires client authentication. The output should
-   report TLS 1.3 and the negotiated group ``X25519MLKEM768``. For a
-   listener configured to require the hybrid group, repeat with
-   ``-groups X25519`` and confirm that the handshake fails. The TLS
-   version or cipher suite alone does not identify the key exchange.
+      .. code-block:: text
+
+         openssl s_client -connect logs.example.net:6514 -servername logs.example.net -verify_hostname logs.example.net -CAfile ecdsa-ca.pem -no-CApath -no-CAstore -verify_return_error -tls1_3 -groups X25519MLKEM768 -brief
+
+      For mutual TLS, add ``-cert`` and ``-key`` with the test
+      client's ECDSA certificate and key. Check that certificate
+      verification succeeds and the negotiated group is
+      ``X25519MLKEM768``. Repeat with ``-groups X25519`` and
+      confirm that a listener configured to require the hybrid group
+      rejects the connection. The TLS version or cipher suite alone
+      does not identify the key exchange.
 
 Related information
 -------------------
