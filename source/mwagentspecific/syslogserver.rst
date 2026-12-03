@@ -481,10 +481,10 @@ Select Certificate PEM
   szTLSCertFile
 
 **Description:**
-  Select the server certificate in PEM format. This is the certificate the
-  Syslog server presents to connecting clients. If needed, append the
-  intermediate CA certificates after the server certificate so clients can
-  validate the chain.
+  Select the server certificate in PEM format. The Syslog server loads the
+  end-entity certificate from this file. Supply any intermediate CA
+  certificates needed to verify the server on the client side, for example
+  in **CA PEM** on an Adiscon forwarding action.
 
 
 

@@ -71,6 +71,14 @@ Action path
    certificates. An ECDSA server certificate signed by an RSA CA
    still leaves an RSA dependency.
 
+   A private ECDSA CA is usually the simplest option when you manage
+   both peers, especially for mutual TLS. A public CA also works for
+   server authentication if the entire chain uses ECDSA. For example,
+   Let's Encrypt offers an ECDSA path to ISRG Root X2.
+   Configure the forwarding peer to trust that ECDSA path. Exclude an
+   alternate path signed by an RSA CA, such as a path to ISRG Root X1.
+   Check the actual chain again after certificate renewal.
+
    In the forwarding action, enable TCP with TLS, select **Use
    Certificate** as the TLS mode, and set **CA PEM** to a file containing only the
    intended ECDSA CA certificates. Use the actual destination name from the
@@ -82,8 +90,8 @@ Action path
 
       On the Syslog Listener, set **Certificate PEM** and **Key PEM**
       to the ECDSA server certificate and matching private key.
-      Include the intermediate certificates the sender needs in the
-      server certificate file. For mutual TLS, set the listener's
+      Include any intermediate certificates the sender needs in the
+      sender's **CA PEM** file. For mutual TLS, set the listener's
       **CA PEM** to a file containing only the intended ECDSA CA
       certificates and use
       **x509/name** with the expected client names. Set
@@ -152,7 +160,9 @@ Related information
 - `Joint statement on cryptographic advances`_
 - `RFC 10024 on hybrid TLS 1.3 key exchange`_
 - `OpenSSL configuration command reference`_
+- `Let's Encrypt certificate chains`_
 
 .. _joint statement on cryptographic advances: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
 .. _RFC 10024 on hybrid TLS 1.3 key exchange: https://datatracker.ietf.org/doc/html/rfc10024
 .. _OpenSSL configuration command reference: https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/
+.. _Let's Encrypt certificate chains: https://letsencrypt.org/certificates/
