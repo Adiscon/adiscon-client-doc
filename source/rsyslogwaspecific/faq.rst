@@ -37,6 +37,7 @@ Protocols and integration
    :maxdepth: 1
 
    ../shared/faq/tls-listener-certificate-files
+   ../shared/faq/hybrid-syslog-tls
 
 Licensing and purchasing
 ------------------------

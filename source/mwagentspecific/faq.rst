@@ -55,6 +55,7 @@ Protocols and integration
 
    ../shared/faq/listener-binding-rules
    ../shared/faq/tls-listener-certificate-files
+   ../shared/faq/hybrid-syslog-tls
 
 Platform and compatibility
 --------------------------
