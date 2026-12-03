@@ -18,7 +18,10 @@ advances`_, start with Syslog links that carry sensitive data between
 systems you control.
 
 1. Require TLS 1.3 with ``X25519MLKEM768`` on the link to protect the
-   session keys. The group combines X25519 and ML-KEM-768.
+   session keys. The group combines X25519 and ML-KEM-768. Act now on
+   logs that must stay confidential for years. Attackers can record
+   encrypted traffic today and read it later if they break the
+   classical key exchange.
 2. Use ECDSA certificates and an ECDSA trust chain for the link to
    remove its dependence on RSA for peer authentication. Verify the
    destination name and keep mutual TLS configured where required.
@@ -64,9 +67,10 @@ Action path
 -----------
 
 1. **Prepare the certificates and trust settings.** Obtain an ECDSA
-   server certificate, for example with a P-256 key, whose subject
-   alternative name matches the DNS name or IP address configured in
-   the forwarding action. Use ECDSA signatures on the issued
+   server certificate whose subject alternative name matches the DNS
+   name or IP address configured in the forwarding action. If you
+   manage the CA and both peers, use P-384 for new ECDSA keys where
+   both peers support it. Use ECDSA signatures on the issued
    certificates and ECDSA keys for the issuing and trusted CA
    certificates. An ECDSA server certificate signed by an RSA CA
    still leaves an RSA dependency.
@@ -132,10 +136,11 @@ Action path
    action can continue when a command fails. Send a test message over
    the actual link and confirm delivery. For the forwarding action,
    use a test receiver that reports the negotiated group or accepts
-   only that group. Confirm the peer presents the intended ECDSA
-   certificate and chain. For mutual TLS, check both chains. Inspect
-   each certificate in the active chain, including the trust anchor,
-   to verify that its public key and issuer signature use ECDSA.
+   only that group. Confirm that the peer presents the intended ECDSA
+   certificate and that verification uses the intended chain. For
+   mutual TLS, check both chains. Inspect each certificate in the
+   active chain, including the trust anchor, to verify that its public
+   key and issuer signature use ECDSA.
 
    .. only:: winsyslog or winsyslog_j or mwagent or rsyslog
 
@@ -158,11 +163,13 @@ Related information
 -------------------
 
 - `Joint statement on cryptographic advances`_
+- `NSA guidance on accelerating the transition to post-quantum cryptography`_
 - `RFC 10024 on hybrid TLS 1.3 key exchange`_
 - `OpenSSL configuration command reference`_
 - `Let's Encrypt certificate chains`_
 
 .. _joint statement on cryptographic advances: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+.. _NSA guidance on accelerating the transition to post-quantum cryptography: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
 .. _RFC 10024 on hybrid TLS 1.3 key exchange: https://datatracker.ietf.org/doc/html/rfc10024
 .. _OpenSSL configuration command reference: https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/
 .. _Let's Encrypt certificate chains: https://letsencrypt.org/certificates/
