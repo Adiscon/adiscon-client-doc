@@ -54,6 +54,7 @@ Protocols and integration
    faq/services-listeners-and-servers
    ../shared/faq/listener-binding-rules
    ../shared/faq/tls-listener-certificate-files
+   ../shared/faq/hybrid-syslog-tls
    faq/originating-ip-address
    faq/setp-vs-syslog
    faq/eventreporter-properties-via-setp

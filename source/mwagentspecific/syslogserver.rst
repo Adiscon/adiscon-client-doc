@@ -604,7 +604,10 @@ Use OpenSSL configuration commands
   By enabling this option, you can set OpenSSL configuration commands
   directly. For more information's on available configuration parameters
   for each command type, visit this page:
-  https://www.openssl.org/docs/man1.0.2/ssl/SSL_CONF_cmd.html
+  https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/
+
+  For current releases, see :ref:`hybrid-syslog-tls` for hybrid key exchange
+  settings and handshake verification.
 
   We allow to the set the following OpenSSL configuration commands in the
   configuration commands list.
@@ -619,7 +622,7 @@ Use OpenSSL configuration commands
     value will OVERWRITE the internal default ciphers.
   * SignatureAlgorithms: This sets the supported signature algorithms
     for TLS v1.2.
-  * Curves: This sets the supported elliptic curves.
+  * Curves: This sets the supported key exchange groups.
   * Protocol: Sets the supported versions of the SSL or TLS protocol. This
     will OVERWRITE the Allow SSL options from above!
   * Options: The value argument is a comma separated list of various
