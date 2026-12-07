@@ -8,8 +8,8 @@ Why did product versions jump to 26.07?
 Question
 --------
 
-Why is the current version ``26.07`` when older product versions used numbers
-such as 18, 19, 15, or 8?
+Why did product versions change to numbers such as ``26.07`` when older
+versions used numbers such as 18, 19, 15, or 8?
 
 Answer
 ------
@@ -27,7 +27,11 @@ The latest old-style version families were:
 - **MonitorWare Agent**: ``15.x``
 - **rsyslog Windows Agent**: ``8.x``
 
-The new ``YY.MM`` format starts with ``26.07``.
+The new ``YY.MM`` format starts with ``26.07``. A numbered patch release can
+add a third component: for example, ``26.12.1`` would follow ``26.12``. This
+example describes the format and does not indicate that a particular patch
+has been released. Older releases can also have letter suffixes, such as
+``18.4a`` and ``18.4b``.
 
 Related information
 -------------------

@@ -71,8 +71,19 @@ def conf_baseurl(path: Path) -> str:
     return match.group(1)
 
 
-def version_tuple(value: str) -> tuple[int, ...]:
-    return tuple(int(part) for part in re.findall(r"\d+", value))
+def version_tuple(value: str) -> tuple[tuple[int, ...], str]:
+    """Order numeric components first, then any historical letter suffix.
+
+    Trailing zero components beyond major.minor have no ordering effect.
+    Reject unexpected formats instead of silently publishing the wrong events.
+    """
+    match = re.fullmatch(r"(\d+(?:\.\d+)*)([A-Za-z]*)", value)
+    if not match:
+        raise ValueError(f"invalid product version: {value!r}")
+    parts = [int(part) for part in match.group(1).split(".")]
+    while len(parts) > 2 and parts[-1] == 0:
+        parts.pop()
+    return tuple(parts), match.group(2).lower()
 
 
 def applies_to_version(event: dict, product: str, product_version: str) -> bool:
