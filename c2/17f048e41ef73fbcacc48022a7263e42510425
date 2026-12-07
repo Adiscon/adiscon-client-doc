@@ -1,0 +1,31 @@
+.agent/skills/update-buildnumbers/SKILL.md
+  s_92b59e68ca8368::t_4caf8e0e31a6be 13-17
+source/shared/faq/version-numbering-change.rst
+  s_92b59e68ca8368::t_74c11d0924ad8d 30-34
+  s_92b59e68ca8368::t_e1f5f8d329ba0c 11-12
+scripts/test_event_id_reference.py
+  s_92b59e68ca8368::t_74c11d0924ad8d 23,32-54
+  s_92b59e68ca8368::t_e1f5f8d329ba0c 28,62-69
+  s_92b59e68ca8368::t_2a564ad020155f 55-56,70
+.agent/skills/publish-manuals/SKILL.md
+  s_92b59e68ca8368::t_4caf8e0e31a6be 52-54
+  s_92b59e68ca8368::t_74c11d0924ad8d 55-56
+scripts/generate_event_id_reference.py
+  s_92b59e68ca8368::t_74c11d0924ad8d 74-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c217f048e41ef73fbcacc48022a7263e42510425",
+  "prompts": {},
+  "sessions": {
+    "s_92b59e68ca8368": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25016-867c-78c3-8926-35d5841e2d2a",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
