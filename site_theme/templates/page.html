@@ -29,7 +29,7 @@
     {%- if st.site.logo %}
     <img class="st-logo-light" alt="{{ st.site.name|e }}" height="141" width="480" src="{{ pathto('_static/site-theme/brand/adiscon-logo.webp', 1) }}"><img class="st-logo-dark" alt="{{ st.site.name|e }}" height="141" width="480" src="{{ pathto('_static/site-theme/brand/adiscon-logo-dark.webp', 1) }}">
     {%- else %}
-    <img alt="" height="34" width="34" src="{{ pathto('_static/site-theme/brand/' ~ st.site.mark, 1) }}"><span>{{ lbl(st.site.name) }}</span>
+    {%- if st.site.mark %}<img alt="" height="34" width="34" src="{{ pathto('_static/site-theme/brand/' ~ st.site.mark, 1) }}">{% endif %}<span>{{ lbl(st.site.name) }}</span>
     {%- endif %}
   </a>
   <nav class="st-nav" aria-label="{{ st.site.name|e }}">
@@ -74,7 +74,7 @@
       {%- if st.site.logo %}
       <img alt="{{ st.site.name|e }}" height="141" width="480" src="{{ pathto('_static/site-theme/brand/adiscon-logo-dark.webp', 1) }}">
       {%- else %}
-      <span class="st-footer-mark"><img alt="" height="34" width="34" src="{{ pathto('_static/site-theme/brand/' ~ st.site.mark, 1) }}"><span>{{ lbl(st.site.name) }}</span></span>
+      <span class="st-footer-mark">{% if st.site.mark %}<img alt="" height="34" width="34" src="{{ pathto('_static/site-theme/brand/' ~ st.site.mark, 1) }}">{% endif %}<span>{{ lbl(st.site.name) }}</span></span>
       {%- endif %}
       {%- if st.site.tagline %}<p>{{ st.site.tagline|e }}</p>{% endif %}
       {%- if st.site.product_of_adiscon %}<p>A product of <a href="{{ st.company.url|e }}">Adiscon</a>, building logging and monitoring software since 1988.</p>{% endif %}

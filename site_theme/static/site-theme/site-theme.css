@@ -23,8 +23,9 @@ body{height:auto;min-height:100%;-webkit-font-smoothing:antialiased}
 .st-netbar-contact{margin-left:auto}
 
 .st-header{position:sticky;top:0;z-index:100;height:var(--st-header-h);display:flex;align-items:center;background:color-mix(in srgb,var(--color-background-primary) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-background-border)}
-.st-brand{display:flex;align-items:center;gap:.6rem;flex-shrink:0;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;color:var(--color-foreground-primary);text-decoration:none}
-.st-brand img{height:34px;width:auto}
+.st-brand{display:flex;align-items:center;gap:.6rem;flex-shrink:1;min-width:0;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;color:var(--color-foreground-primary);text-decoration:none}
+.st-brand img{height:34px;width:auto;flex-shrink:0}
+.st-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-brand .st-logo-light,.st-brand .st-logo-dark{height:32px}
 .st-logo-dark{display:none}
 body[data-theme=dark] .st-logo-light{display:none}
@@ -34,14 +35,14 @@ body[data-theme=dark] .st-logo-dark{display:block}
 .st-nav{display:flex;align-items:center;gap:.25rem;margin-left:.75rem}
 .st-nav-link,.st-nav-group>summary{display:inline-flex;align-items:center;gap:.3rem;height:var(--st-header-h);padding:0 .7rem;color:var(--color-foreground-primary);text-decoration:none;font-size:.95rem;cursor:pointer;list-style:none;box-sizing:border-box;border-bottom:2px solid transparent}
 .st-nav-group>summary::-webkit-details-marker{display:none}
-.st-nav-link:hover,.st-nav-group>summary:hover{color:var(--site-accent)}
+.st-nav-link:hover,.st-nav-group>summary:hover{color:var(--site-accent-ink)}
 .st-nav .st-current,.st-nav .st-current>summary{border-bottom-color:var(--site-accent)}
 .st-nav-group{position:relative}
 .st-nav-group[open]>summary svg{transform:rotate(180deg)}
 .st-panel{position:absolute;left:0;top:calc(100% - .25rem);min-width:15rem;margin:0;padding:.4rem;list-style:none;background:var(--color-background-primary);border:1px solid var(--color-background-border);border-radius:var(--st-radius);box-shadow:0 12px 32px -12px rgba(15,23,32,.25);z-index:110}
 .st-panel-link{display:block;padding:.55rem .75rem;border-radius:.5rem;color:var(--color-foreground-primary);text-decoration:none;font-size:.92rem}
 .st-panel-link:hover{background:var(--color-background-hover)}
-.st-panel-link[aria-current=page]{color:var(--site-accent);font-weight:600}
+.st-panel-link[aria-current=page]{color:var(--site-accent-ink);font-weight:600}
 
 .st-cta{margin-left:auto;flex-shrink:0;background:var(--site-accent);color:#fff!important;text-decoration:none;padding:.55rem 1.1rem;border-radius:.6rem;font-weight:600;font-size:.95rem;box-shadow:0 6px 18px -8px var(--site-accent)}
 .st-cta:hover{background:color-mix(in srgb,var(--site-accent) 88%,black)}
@@ -88,7 +89,7 @@ article table.docutils td,article table.docutils th{padding:.65rem .9rem}
 
 .admonition{border-radius:var(--st-radius);border:1px solid var(--color-background-border);box-shadow:none;font-size:.95rem}
 .admonition>.admonition-title{background:transparent!important;font-weight:650}
-.admonition.note,.admonition.seealso{--color-admonition-title--note:#5e6b78;--color-admonition-title-background--note:transparent;--color-admonition-title--seealso:#5e6b78}
+.admonition.note,.admonition.seealso{--color-admonition-title--note:var(--color-foreground-secondary);--color-admonition-title-background--note:transparent;--color-admonition-title--seealso:var(--color-foreground-secondary)}
 
 div[class*=highlight-]{border:1px solid var(--color-background-border);border-radius:var(--st-radius);box-shadow:none;overflow:hidden}
 .highlight pre{padding:1rem 1.1rem;font-size:.85rem;line-height:1.6}
@@ -133,4 +134,5 @@ code.literal{border-radius:.35rem;padding:.1em .35em;font-size:.86em;border:1px 
   .st-cta{padding:.45rem .8rem;font-size:.85rem}
   article h1{font-size:2rem}
 }
+@media (max-width:24em){.st-cta{display:none}}
 @media print{.st-netbar,.st-header,.st-footer,.st-skip{display:none}}
