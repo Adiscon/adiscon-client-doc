@@ -49,7 +49,11 @@ Read `version` from these five files. All five must be identical:
 - `winsyslog/conf.py`
 - `winsyslog-j/conf.py`
 
-Accept `YY.MM` or `YYYY.MM`. Form the token from the two-digit year followed
+Accept `YY.MM` or `YYYY.MM`. Backports normally do not require a manual
+change; when documentation is needed, update the main manual. The upload
+script does not support a separate numbered patch version or patch PDF name.
+
+Form the token from the two-digit year followed
 by the month without a leading zero, removing the dot. If the user names a version,
 it must match the five configuration files. Otherwise stop and point to
 [update-buildnumbers](../update-buildnumbers/SKILL.md). Do not guess.

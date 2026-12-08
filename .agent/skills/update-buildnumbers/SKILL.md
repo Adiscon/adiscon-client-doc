@@ -10,8 +10,11 @@ versions for this repository.
 
 ## Version format and scope
 
-This repository stores the manual version as `YY.MM` in each product's
-`conf.py`. It does not store a per-build counter or a fourth version component.
+This repository stores the main manual version as `YY.MM` in each product's
+`conf.py`. Backports normally do not require a manual change. When a backport
+does require documentation, update the main manual; do not create or assume a
+separate patch manual or change its version merely because of the backport.
+The manual version does not store a per-build counter or a fourth component.
 Do not invent or increment a build number here. If the request explicitly
 requires an actual product build number, explain that it is maintained in the
 product repository; do not change these manual versions as a substitute.
