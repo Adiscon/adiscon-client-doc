@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from conf_common import (
+    configure_site_theme,
     configure_builder_extensions,
     configure_pdf_defaults,
     enable_event_id_artifacts,
@@ -183,6 +184,9 @@ elif importlib.util.find_spec("furo") is not None:
 else:
     html_theme = "alabaster"
     html_theme_options = {}
+
+# Website header, footer and colours (HTML builds with Furo only).
+configure_site_theme(globals(), "mwagent")
 
 
 # Add any paths that contain custom static files (such as style sheets) here,
