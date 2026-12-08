@@ -54,6 +54,7 @@ body[data-theme=dark] .st-logo-dark{display:block}
 .st-mobile-panel ul{list-style:none;margin:0;padding:0}
 .st-mobile-title{margin:.6rem .75rem .2rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--color-foreground-muted)}
 .st-mobile-top{font-weight:600}
+.st-mobile-cta{display:block;margin:.25rem .25rem .5rem;text-align:center;background:var(--site-accent);color:#fff!important;text-decoration:none;padding:.6rem 1rem;border-radius:.6rem;font-weight:600}
 
 /* ---- Furo layout below the sticky header ---- */
 .sidebar-drawer{border-right:1px solid var(--color-background-border)}
@@ -134,5 +135,5 @@ code.literal{border-radius:.35rem;padding:.1em .35em;font-size:.86em;border:1px 
   .st-cta{padding:.45rem .8rem;font-size:.85rem}
   article h1{font-size:2rem}
 }
-@media (max-width:24em){.st-cta{display:none}}
+@media (max-width:24em){.st-cta{display:none}.st-mobile{margin-left:auto}}
 @media print{.st-netbar,.st-header,.st-footer,.st-skip{display:none}}

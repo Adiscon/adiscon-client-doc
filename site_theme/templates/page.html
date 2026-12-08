@@ -52,6 +52,9 @@
   <details class="st-mobile">
     <summary aria-label="Site menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
     <div class="st-mobile-panel">
+      {%- if st.site.cta %}
+      <a class="st-mobile-cta" href="{{ st.site.cta.url|e }}">{{ lbl(st.site.cta.label) }}</a>
+      {%- endif %}
       {%- for item in st.site.nav %}
       {%- if item.children %}
       <p class="st-mobile-title">{{ lbl(item.label) }}</p>
