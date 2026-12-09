@@ -127,8 +127,15 @@ code.literal{border-radius:.35rem;padding:.1em .35em;font-size:.86em;border:1px 
 @media (max-width:67em){
   .st-nav,.st-netbar-nav,.st-netbar-sep,.st-netbar-contact{display:none}
   .st-mobile{display:block;margin-left:.25rem}
-  .st-header{position:relative}
+  /* the site header stays reachable; Furo's own bar sticks below it */
+  .mobile-header{top:var(--st-header-h)}
   .sidebar-sticky,.toc-sticky{top:0;height:100vh}
+  /* Furo's drawers and their dimming sit above the site header */
+  .sidebar-drawer,.toc-drawer{z-index:160}
+  .sidebar-overlay,.toc-overlay{z-index:150}
+  .st-mobile>summary{width:auto;gap:.35rem;padding:0 .6rem;border:1px solid var(--color-background-border);font-size:.9rem;font-weight:500}
+  .st-mobile[open]>summary{background:var(--color-background-hover)}
+  .st-mobile-panel{position:fixed;left:.5rem;right:.5rem;top:calc(var(--st-header-h) + .25rem);width:auto;max-height:calc(100vh - var(--st-header-h) - 1rem);max-height:calc(100dvh - var(--st-header-h) - 3.5rem);overscroll-behavior:contain}
   .st-container{padding:0 1rem;gap:1rem}
 }
 @media (max-width:46em){
