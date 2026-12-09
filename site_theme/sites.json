@@ -1,0 +1,827 @@
+{
+  "network": [
+    {
+      "key": "winsyslog",
+      "label": "WinSyslog",
+      "url": "https://www.winsyslog.com/"
+    },
+    {
+      "key": "eventreporter",
+      "label": "EventReporter",
+      "url": "https://www.eventreporter.com/"
+    },
+    {
+      "key": "mwagent",
+      "label": "MonitorWare Agent",
+      "url": "https://www.mwagent.com/"
+    },
+    {
+      "key": "rsyslog-windows-agent",
+      "label": "rsyslog Windows Agent",
+      "url": "https://www.rsyslog.com/windows-agent/"
+    }
+  ],
+  "company": {
+    "name": "Adiscon",
+    "url": "https://www.adiscon.com/"
+  },
+  "sites": {
+    "winsyslog": {
+      "name": "WinSyslog",
+      "home": "https://www.winsyslog.com/",
+      "mark": "winsyslog.svg",
+      "accent": "#b4232b",
+      "network": "winsyslog",
+      "tagline": "The Windows Syslog Server",
+      "nav": [
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "Overview",
+              "url": "https://www.winsyslog.com/what-is-winsyslog/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.winsyslog.com/product-info/product-features/"
+            },
+            {
+              "label": "Syslog server for Windows",
+              "url": "https://www.winsyslog.com/syslog-server-for-windows/"
+            },
+            {
+              "label": "30 years of logging expertise",
+              "url": "https://www.winsyslog.com/30-years-of-logging-expertise/"
+            },
+            {
+              "label": "Product lifecycle",
+              "url": "https://www.winsyslog.com/product-lifecycle/"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "children": [
+            {
+              "label": "Prices",
+              "url": "https://www.winsyslog.com/order-and-pricing/products-prices/"
+            },
+            {
+              "label": "Compare editions",
+              "url": "https://www.winsyslog.com/product-info/edition-comparison/"
+            },
+            {
+              "label": "Detailed comparison",
+              "url": "https://www.winsyslog.com/detailed-comparison/"
+            },
+            {
+              "label": "UpgradeInsurance",
+              "url": "https://www.winsyslog.com/product-info/upgrade-insurance-info/"
+            },
+            {
+              "label": "Buy from a reseller",
+              "url": "https://www.winsyslog.com/reseller/"
+            },
+            {
+              "label": "Purchase orders",
+              "url": "https://www.adiscon.com/purchase-orders/"
+            }
+          ]
+        },
+        {
+          "label": "Docs",
+          "children": [
+            {
+              "label": "Documentation",
+              "url": "https://www.winsyslog.com/help/manual/"
+            },
+            {
+              "label": "Configuration guides",
+              "url": "https://www.winsyslog.com/category/step-by-step-guides/"
+            },
+            {
+              "label": "FAQ",
+              "url": "https://www.winsyslog.com/category/faq/"
+            },
+            {
+              "label": "Articles",
+              "url": "https://www.winsyslog.com/articles/"
+            },
+            {
+              "label": "Blog",
+              "url": "https://www.winsyslog.com/category/blog/"
+            }
+          ],
+          "current": true
+        },
+        {
+          "label": "Releases",
+          "children": [
+            {
+              "label": "Release notes",
+              "url": "https://www.winsyslog.com/versions/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.winsyslog.com/releases/"
+            },
+            {
+              "label": "Download archive",
+              "url": "https://www.winsyslog.com/legacy-downloads/"
+            }
+          ]
+        },
+        {
+          "label": "Support",
+          "url": "https://www.winsyslog.com/support/"
+        },
+        {
+          "label": "Security",
+          "url": "https://www.winsyslog.com/security/"
+        }
+      ],
+      "footer": [
+        {
+          "title": "Product",
+          "links": [
+            {
+              "label": "Overview",
+              "url": "https://www.winsyslog.com/what-is-winsyslog/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.winsyslog.com/product-info/product-features/"
+            },
+            {
+              "label": "Editions",
+              "url": "https://www.winsyslog.com/product-info/edition-comparison/"
+            },
+            {
+              "label": "Pricing",
+              "url": "https://www.winsyslog.com/order-and-pricing/products-prices/"
+            },
+            {
+              "label": "Download",
+              "url": "https://www.winsyslog.com/download/"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "Documentation",
+              "url": "https://www.winsyslog.com/help/manual/"
+            },
+            {
+              "label": "Release notes",
+              "url": "https://www.winsyslog.com/versions/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.winsyslog.com/releases/"
+            },
+            {
+              "label": "Support",
+              "url": "https://www.winsyslog.com/support/"
+            },
+            {
+              "label": "Security advisories",
+              "url": "https://www.winsyslog.com/security/"
+            },
+            {
+              "label": "All resources",
+              "url": "https://www.winsyslog.com/resources/"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "label": "About Adiscon",
+              "url": "https://www.adiscon.com/aboutadiscon/"
+            },
+            {
+              "label": "Contact",
+              "url": "https://www.adiscon.com/contact/"
+            },
+            {
+              "label": "Resellers",
+              "url": "https://www.adiscon.com/resellers/"
+            },
+            {
+              "label": "Security",
+              "url": "https://www.adiscon.com/security/advisories/"
+            },
+            {
+              "label": "Open source",
+              "url": "https://www.adiscon.com/open-source/"
+            }
+          ]
+        }
+      ],
+      "product_of_adiscon": true,
+      "cta": {
+        "label": "Free trial",
+        "url": "https://www.winsyslog.com/download/"
+      }
+    },
+    "mwagent": {
+      "name": "MonitorWare Agent",
+      "home": "https://www.mwagent.com/",
+      "mark": "monitorware-agent.svg",
+      "accent": "#287a47",
+      "network": "mwagent",
+      "tagline": "Event processing and automation for Windows.",
+      "nav": [
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "Overview",
+              "url": "https://www.mwagent.com/product-info/overview/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.mwagent.com/product-info/product-features/"
+            },
+            {
+              "label": "Use cases",
+              "url": "https://www.mwagent.com/help/common-uses/"
+            },
+            {
+              "label": "Editions",
+              "url": "https://www.mwagent.com/product-info/edition-comparison/"
+            },
+            {
+              "label": "Product lifecycle",
+              "url": "https://www.mwagent.com/product-lifecycle/"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "children": [
+            {
+              "label": "Prices",
+              "url": "https://www.mwagent.com/order-and-pricing/product-and-pricing/"
+            },
+            {
+              "label": "Compare editions in detail",
+              "url": "https://www.mwagent.com/detailed-comparison/"
+            },
+            {
+              "label": "UpgradeInsurance",
+              "url": "https://www.mwagent.com/product-info/upgrade-insurance-info/"
+            },
+            {
+              "label": "Buy from a reseller",
+              "url": "https://www.mwagent.com/order-and-pricing/local-reseller/"
+            },
+            {
+              "label": "Purchase orders",
+              "url": "https://www.adiscon.com/purchase-orders/"
+            }
+          ]
+        },
+        {
+          "label": "Docs",
+          "children": [
+            {
+              "label": "Documentation",
+              "url": "https://www.mwagent.com/help/manual/"
+            },
+            {
+              "label": "Step-by-step guides",
+              "url": "https://www.mwagent.com/step-by-step-guides/"
+            },
+            {
+              "label": "FAQ",
+              "url": "https://www.mwagent.com/help/faq/"
+            },
+            {
+              "label": "Articles",
+              "url": "https://www.mwagent.com/help/articles/"
+            }
+          ],
+          "current": true
+        },
+        {
+          "label": "Releases",
+          "children": [
+            {
+              "label": "Release notes",
+              "url": "https://www.mwagent.com/product-info/version-history/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.mwagent.com/news-releases/"
+            },
+            {
+              "label": "Download archive",
+              "url": "https://www.mwagent.com/legacy-downloads/"
+            }
+          ]
+        },
+        {
+          "label": "Support",
+          "url": "https://www.mwagent.com/help/support/"
+        },
+        {
+          "label": "Security",
+          "url": "https://www.mwagent.com/security/"
+        }
+      ],
+      "footer": [
+        {
+          "title": "Product",
+          "links": [
+            {
+              "label": "Overview",
+              "url": "https://www.mwagent.com/product-info/overview/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.mwagent.com/product-info/product-features/"
+            },
+            {
+              "label": "Editions",
+              "url": "https://www.mwagent.com/product-info/edition-comparison/"
+            },
+            {
+              "label": "Pricing",
+              "url": "https://www.mwagent.com/order-and-pricing/product-and-pricing/"
+            },
+            {
+              "label": "Download",
+              "url": "https://www.mwagent.com/download/"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "Documentation",
+              "url": "https://www.mwagent.com/help/manual/"
+            },
+            {
+              "label": "Release notes",
+              "url": "https://www.mwagent.com/product-info/version-history/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.mwagent.com/news-releases/"
+            },
+            {
+              "label": "Support",
+              "url": "https://www.mwagent.com/help/support/"
+            },
+            {
+              "label": "Security advisories",
+              "url": "https://www.mwagent.com/security/"
+            },
+            {
+              "label": "All resources",
+              "url": "https://www.mwagent.com/resources/"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "label": "About Adiscon",
+              "url": "https://www.adiscon.com/aboutadiscon/"
+            },
+            {
+              "label": "Contact",
+              "url": "https://www.adiscon.com/contact/"
+            },
+            {
+              "label": "Resellers",
+              "url": "https://www.adiscon.com/resellers/"
+            },
+            {
+              "label": "Security",
+              "url": "https://www.adiscon.com/security/advisories/"
+            },
+            {
+              "label": "Open source",
+              "url": "https://www.adiscon.com/open-source/"
+            }
+          ]
+        }
+      ],
+      "product_of_adiscon": true,
+      "cta": {
+        "label": "Free trial",
+        "url": "https://www.mwagent.com/download/"
+      }
+    },
+    "eventreporter": {
+      "name": "EventReporter",
+      "home": "https://www.eventreporter.com/",
+      "mark": "eventreporter.svg",
+      "accent": "#1a5fb4",
+      "network": "eventreporter",
+      "tagline": "Windows Event Monitoring & Forwarding",
+      "nav": [
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "Overview",
+              "url": "https://www.eventreporter.com/overview/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.eventreporter.com/product-features/"
+            },
+            {
+              "label": "Product lifecycle",
+              "url": "https://www.eventreporter.com/product-lifecycle/"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "children": [
+            {
+              "label": "Prices",
+              "url": "https://www.eventreporter.com/products-prices/"
+            },
+            {
+              "label": "Compare editions",
+              "url": "https://www.eventreporter.com/edition-comparison/"
+            },
+            {
+              "label": "UpgradeInsurance",
+              "url": "https://www.eventreporter.com/upgrade-insurance/"
+            },
+            {
+              "label": "Buy from a reseller",
+              "url": "https://www.eventreporter.com/local-resellers/"
+            },
+            {
+              "label": "Purchase orders",
+              "url": "https://www.adiscon.com/purchase-orders/"
+            }
+          ]
+        },
+        {
+          "label": "Docs",
+          "children": [
+            {
+              "label": "Manuals",
+              "url": "https://www.eventreporter.com/manuals/"
+            },
+            {
+              "label": "FAQ",
+              "url": "https://www.eventreporter.com/category/faq/general/"
+            },
+            {
+              "label": "Installation and updates",
+              "url": "https://www.eventreporter.com/category/faq/installation-and-updates/"
+            },
+            {
+              "label": "Articles",
+              "url": "https://www.eventreporter.com/category/articles/"
+            }
+          ],
+          "current": true
+        },
+        {
+          "label": "Releases",
+          "children": [
+            {
+              "label": "Release notes",
+              "url": "https://www.eventreporter.com/resources/version-history/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.eventreporter.com/news-releases/"
+            },
+            {
+              "label": "Download archive",
+              "url": "https://www.eventreporter.com/legacy-downloads/"
+            }
+          ]
+        },
+        {
+          "label": "Support",
+          "url": "https://www.eventreporter.com/support/"
+        },
+        {
+          "label": "Security",
+          "url": "https://www.eventreporter.com/security/"
+        }
+      ],
+      "footer": [
+        {
+          "title": "Product",
+          "links": [
+            {
+              "label": "Overview",
+              "url": "https://www.eventreporter.com/overview/"
+            },
+            {
+              "label": "Features",
+              "url": "https://www.eventreporter.com/product-features/"
+            },
+            {
+              "label": "Editions",
+              "url": "https://www.eventreporter.com/edition-comparison/"
+            },
+            {
+              "label": "Pricing",
+              "url": "https://www.eventreporter.com/products-prices/"
+            },
+            {
+              "label": "Download",
+              "url": "https://www.eventreporter.com/download/"
+            }
+          ]
+        },
+        {
+          "title": "Resources",
+          "links": [
+            {
+              "label": "Manuals",
+              "url": "https://www.eventreporter.com/manuals/"
+            },
+            {
+              "label": "Release notes",
+              "url": "https://www.eventreporter.com/resources/version-history/"
+            },
+            {
+              "label": "News",
+              "url": "https://www.eventreporter.com/news-releases/"
+            },
+            {
+              "label": "Support",
+              "url": "https://www.eventreporter.com/support/"
+            },
+            {
+              "label": "Security advisories",
+              "url": "https://www.eventreporter.com/security/"
+            },
+            {
+              "label": "All resources",
+              "url": "https://www.eventreporter.com/resources/"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "label": "About Adiscon",
+              "url": "https://www.adiscon.com/aboutadiscon/"
+            },
+            {
+              "label": "Contact",
+              "url": "https://www.adiscon.com/contact/"
+            },
+            {
+              "label": "Resellers",
+              "url": "https://www.adiscon.com/resellers/"
+            },
+            {
+              "label": "Security",
+              "url": "https://www.adiscon.com/security/advisories/"
+            },
+            {
+              "label": "Open source",
+              "url": "https://www.adiscon.com/open-source/"
+            }
+          ]
+        }
+      ],
+      "product_of_adiscon": true,
+      "cta": {
+        "label": "Free trial",
+        "url": "https://www.eventreporter.com/download/"
+      }
+    },
+    "syslogviewer": {
+      "name": "Adiscon",
+      "home": "https://www.adiscon.com/",
+      "mark": null,
+      "accent": "#B72B27",
+      "network": null,
+      "tagline": "The logging experts. Est. 1988.",
+      "nav": [
+        {
+          "label": "Products",
+          "children": [
+            {
+              "label": "All products",
+              "url": "https://www.adiscon.com/products/"
+            },
+            {
+              "label": "rsyslog for Linux",
+              "url": "https://www.rsyslog.com/"
+            },
+            {
+              "label": "Product comparison",
+              "url": "https://www.adiscon.com/product-comparison/"
+            },
+            {
+              "label": "How to buy",
+              "url": "https://www.adiscon.com/productprices/"
+            },
+            {
+              "label": "UpgradeInsurance",
+              "url": "https://www.adiscon.com/upgrade-insurance/"
+            },
+            {
+              "label": "Security advisories",
+              "url": "https://www.adiscon.com/security/advisories/"
+            }
+          ],
+          "current": true
+        },
+        {
+          "label": "Open source",
+          "url": "https://www.adiscon.com/open-source/"
+        },
+        {
+          "label": "Services",
+          "url": "https://www.adiscon.com/services/"
+        },
+        {
+          "label": "News",
+          "url": "https://www.adiscon.com/news-releases/"
+        },
+        {
+          "label": "Company",
+          "children": [
+            {
+              "label": "About Adiscon",
+              "url": "https://www.adiscon.com/aboutadiscon/"
+            },
+            {
+              "label": "Rainer Gerhards",
+              "url": "https://www.adiscon.com/rainer-gerhards/"
+            },
+            {
+              "label": "Responsible AI",
+              "url": "https://www.adiscon.com/ai/"
+            },
+            {
+              "label": "Resellers",
+              "url": "https://www.adiscon.com/resellers/"
+            },
+            {
+              "label": "Purchase orders",
+              "url": "https://www.adiscon.com/purchase-orders/"
+            },
+            {
+              "label": "Deutsch",
+              "url": "https://www.adiscon.com/local/"
+            }
+          ]
+        }
+      ],
+      "footer": [
+        {
+          "title": "Buy",
+          "links": [
+            {
+              "label": "How to buy",
+              "url": "https://www.adiscon.com/productprices/"
+            },
+            {
+              "label": "UpgradeInsurance",
+              "url": "https://www.adiscon.com/upgrade-insurance/"
+            },
+            {
+              "label": "Resellers",
+              "url": "https://www.adiscon.com/resellers/"
+            },
+            {
+              "label": "Purchase orders",
+              "url": "https://www.adiscon.com/purchase-orders/"
+            }
+          ]
+        },
+        {
+          "title": "Company",
+          "links": [
+            {
+              "label": "News",
+              "url": "https://www.adiscon.com/news-releases/"
+            },
+            {
+              "label": "About Adiscon",
+              "url": "https://www.adiscon.com/aboutadiscon/"
+            },
+            {
+              "label": "Rainer Gerhards",
+              "url": "https://www.adiscon.com/rainer-gerhards/"
+            },
+            {
+              "label": "Responsible AI",
+              "url": "https://www.adiscon.com/ai/"
+            },
+            {
+              "label": "Contact",
+              "url": "https://www.adiscon.com/contact/"
+            },
+            {
+              "label": "Deutsch",
+              "url": "https://www.adiscon.com/local/"
+            }
+          ]
+        }
+      ],
+      "product_of_adiscon": false,
+      "cta": {
+        "label": "Contact",
+        "url": "https://www.adiscon.com/contact/"
+      },
+      "logo": true
+    },
+    "rsyslog": {
+      "name": "rsyslog Windows Agent",
+      "home": "https://www.rsyslog.com/windows-agent/",
+      "mark": "rsyslog-windows-agent.svg",
+      "accent": "#2f7d4f",
+      "network": null,
+      "product_of_adiscon": true,
+      "nav": [
+        {
+          "label": "About",
+          "url": "https://www.rsyslog.com/windows-agent/about-rsyslog-windows-agent/"
+        },
+        {
+          "label": "Editions",
+          "url": "https://www.rsyslog.com/windows-agent/edition-comparison/"
+        },
+        {
+          "label": "Download",
+          "url": "https://www.rsyslog.com/windows-agent/windows-agent-download/"
+        },
+        {
+          "label": "Manual",
+          "url": "https://www.rsyslog.com/download/files/windows-agent-manual/index.rsyslog.html",
+          "current": true
+        },
+        {
+          "label": "Support",
+          "url": "https://www.rsyslog.com/windows-agent/support/"
+        },
+        {
+          "label": "Lifecycle",
+          "url": "https://www.rsyslog.com/windows-agent-lifecycle/"
+        }
+      ],
+      "cta": {
+        "label": "Order now",
+        "url": "https://www.rsyslog.com/windows-agent/order-now/"
+      },
+      "footer": [
+        {
+          "title": "rsyslog Windows Agent",
+          "links": [
+            {
+              "label": "About",
+              "url": "https://www.rsyslog.com/windows-agent/about-rsyslog-windows-agent/"
+            },
+            {
+              "label": "Editions",
+              "url": "https://www.rsyslog.com/windows-agent/edition-comparison/"
+            },
+            {
+              "label": "Download",
+              "url": "https://www.rsyslog.com/windows-agent/windows-agent-download/"
+            },
+            {
+              "label": "Support",
+              "url": "https://www.rsyslog.com/windows-agent/support/"
+            }
+          ]
+        },
+        {
+          "title": "rsyslog",
+          "links": [
+            {
+              "label": "rsyslog.com",
+              "url": "https://www.rsyslog.com/"
+            },
+            {
+              "label": "Documentation",
+              "url": "https://www.rsyslog.com/doc/"
+            },
+            {
+              "label": "Security advisories",
+              "url": "https://www.rsyslog.com/category/security-advisories/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

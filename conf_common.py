@@ -569,3 +569,107 @@ def fix_htmlhelp_encoding(app) -> None:
             fix_htmlhelp_encoding(app)
     """
     app.connect('builder-inited', _apply_htmlhelp_utf8)
+
+
+# -- Website look for HTML manuals ------------------------------------------
+
+_SITE_THEME_ALIASES = {"winsyslog-j": "winsyslog"}
+_SITE_THEME_BUILDERS = {"", "html", "dirhtml", "singlehtml"}
+
+
+def configure_site_theme(config: Dict, site_key: str) -> None:
+    """Wrap the Furo HTML manual in the header and footer of its website.
+
+    Header navigation, footer columns, product mark and accent colour come
+    from ``site_theme/sites.json`` (kept in step with the website menus in
+    Adiscon/adiscon-web-platform ``content/sites/*.yaml``). Only Furo HTML
+    builds are changed; CHM (Alabaster), PDF and all other builders are left
+    exactly as before. Set ``DISABLE_SITE_THEME=1`` to build the plain Furo
+    look.
+    """
+    if os.environ.get("DISABLE_SITE_THEME", "").lower() in {"1", "true", "yes"}:
+        return
+    if config.get("html_theme") != "furo":
+        return
+    if get_sphinx_builder_name() not in _SITE_THEME_BUILDERS:
+        return
+
+    root = Path(__file__).resolve().parent / "site_theme"
+    data = json.loads((root / "sites.json").read_text(encoding="utf-8"))
+    site = data["sites"][_SITE_THEME_ALIASES.get(site_key, site_key)]
+    accent = site["accent"]
+
+    config["templates_path"] = [str(root / "templates"), *config.get("templates_path", [])]
+    config["html_static_path"] = [*config.get("html_static_path", []), str(root / "static")]
+    config["html_css_files"] = [*config.get("html_css_files", []), "site-theme/site-theme.css"]
+    config["html_js_files"] = [
+        *config.get("html_js_files", []),
+        ("site-theme/site-theme.js", {"defer": "defer"}),
+    ]
+
+    sans = "Geist, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    mono = "'Geist Mono', ui-monospace, Consolas, monospace"
+    options = config.setdefault("html_theme_options", {})
+    light = options.setdefault("light_css_variables", {})
+    dark = options.setdefault("dark_css_variables", {})
+    light.update({
+        "site-accent": accent,
+        "site-accent-ink": f"color-mix(in srgb, {accent} 88%, black)",
+        "font-stack": sans,
+        "font-stack--monospace": mono,
+        "color-brand-primary": accent,
+        "color-brand-content": f"color-mix(in srgb, {accent} 88%, black)",
+        "color-foreground-primary": "#1a1a1a",
+        "color-foreground-secondary": "#5e5e5e",
+        "color-foreground-muted": "#6b6b6b",
+        "color-background-secondary": "#ffffff",
+        "color-background-hover": "#f5f5f5",
+        "color-background-border": "#e4e6ea",
+        "color-sidebar-background": "#ffffff",
+        "color-sidebar-link-text--top-level": "#1a1a1a",
+        "color-sidebar-link-text": "#4a4a4a",
+        "color-sidebar-item-background--current": f"color-mix(in srgb, {accent} 9%, white)",
+        "color-sidebar-item-background--hover": "#f5f5f5",
+        "color-sidebar-search-background": "#f7f8fa",
+        "color-code-background": "#f7f8fa",
+        "color-code-foreground": "#1a1a1a",
+        "color-inline-code-background": "#f2f3f5",
+        "color-admonition-background": "#f7f8fa",
+        "color-table-header-background": "#f7f8fa",
+        "color-table-border": "#e4e6ea",
+    })
+    dark.update({
+        "site-accent": accent,
+        "site-accent-ink": f"color-mix(in srgb, {accent} 50%, white)",
+        "color-brand-primary": f"color-mix(in srgb, {accent} 50%, white)",
+        "color-brand-content": f"color-mix(in srgb, {accent} 50%, white)",
+        "color-foreground-primary": "#ececec",
+        "color-foreground-secondary": "#b8bcc2",
+        "color-background-primary": "#0f1720",
+        "color-background-secondary": "#0f1720",
+        "color-background-hover": "#1b2632",
+        "color-background-border": "#26303b",
+        "color-sidebar-background": "#0f1720",
+        "color-sidebar-link-text--top-level": "#ececec",
+        "color-sidebar-link-text": "#c3c7cd",
+        "color-sidebar-item-background--current": f"color-mix(in srgb, {accent} 22%, #0f1720)",
+        "color-sidebar-item-background--hover": "#1b2632",
+        "color-sidebar-search-background": "#16202b",
+        "color-code-background": "#16202b",
+        "color-code-foreground": "#e6e6e6",
+        "color-inline-code-background": "#16202b",
+        "color-admonition-background": "#16202b",
+        "color-table-header-background": "#16202b",
+        "color-table-border": "#26303b",
+    })
+
+    from datetime import date
+
+    context = config.setdefault("html_context", {})
+    context["site_theme"] = {
+        "site": site,
+        "network": data["network"],
+        "network_bar": site.get("network") is not None or site.get("logo", False),
+        "company": data["company"],
+        "year": date.today().year,
+    }

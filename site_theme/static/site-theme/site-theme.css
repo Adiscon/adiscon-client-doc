@@ -1,0 +1,146 @@
+/* Website look for the HTML manuals: the header and footer of the product
+   site plus Furo styled like the Astro sites (adiscon-web-platform).
+   --site-accent comes from html_theme_options (conf_common.configure_site_theme).
+   Geist fonts: SIL Open Font License 1.1, see fonts/OFL.txt. */
+@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{--st-ink:#0f1720;--st-footer:#12161b;--st-radius:.75rem;--st-header-h:4rem}
+body{height:auto;min-height:100%;-webkit-font-smoothing:antialiased}
+
+/* ---- shell ---- */
+.st-container{box-sizing:border-box;width:100%;max-width:90rem;margin:0 auto;padding:0 2rem;display:flex;align-items:center;gap:1.5rem}
+.st-skip{position:absolute;left:-999px;top:0}
+.st-skip:focus{left:1rem;top:1rem;z-index:200;background:var(--color-background-primary);color:var(--color-foreground-primary);padding:.5rem 1rem;border-radius:.5rem}
+
+.st-netbar{background:var(--st-ink);color:rgba(255,255,255,.7);font-size:.8125rem;height:2.5rem;display:flex;align-items:center}
+.st-netbar a{color:rgba(255,255,255,.7);text-decoration:none}
+.st-netbar a:hover{color:#fff}
+.st-netbar-logo img{display:block;height:18px;width:auto}
+.st-netbar-sep{width:1px;height:1rem;background:rgba(255,255,255,.2)}
+.st-netbar-nav{display:flex;gap:1.25rem}
+.st-netbar-nav span{color:#fff;font-weight:500}
+.st-netbar-contact{margin-left:auto}
+
+.st-header{position:sticky;top:0;z-index:100;height:var(--st-header-h);display:flex;align-items:center;background:color-mix(in srgb,var(--color-background-primary) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-background-border)}
+.st-brand{display:flex;align-items:center;gap:.6rem;flex-shrink:1;min-width:0;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;color:var(--color-foreground-primary);text-decoration:none}
+.st-brand img{height:34px;width:auto;flex-shrink:0}
+.st-brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-brand .st-logo-light,.st-brand .st-logo-dark{height:32px}
+.st-logo-dark{display:none}
+body[data-theme=dark] .st-logo-light{display:none}
+body[data-theme=dark] .st-logo-dark{display:block}
+@media (prefers-color-scheme:dark){body:not([data-theme=light]) .st-logo-light{display:none}body:not([data-theme=light]) .st-logo-dark{display:block}}
+
+.st-nav{display:flex;align-items:center;gap:.25rem;margin-left:.75rem}
+.st-nav-link,.st-nav-group>summary{display:inline-flex;align-items:center;gap:.3rem;height:var(--st-header-h);padding:0 .7rem;color:var(--color-foreground-primary);text-decoration:none;font-size:.95rem;cursor:pointer;list-style:none;box-sizing:border-box;border-bottom:2px solid transparent}
+.st-nav-group>summary::-webkit-details-marker{display:none}
+.st-nav-link:hover,.st-nav-group>summary:hover{color:var(--site-accent-ink)}
+.st-nav .st-current,.st-nav .st-current>summary{border-bottom-color:var(--site-accent)}
+.st-nav-group{position:relative}
+.st-nav-group[open]>summary svg{transform:rotate(180deg)}
+.st-panel{position:absolute;left:0;top:calc(100% - .25rem);min-width:15rem;margin:0;padding:.4rem;list-style:none;background:var(--color-background-primary);border:1px solid var(--color-background-border);border-radius:var(--st-radius);box-shadow:0 12px 32px -12px rgba(15,23,32,.25);z-index:110}
+.st-panel-link{display:block;padding:.55rem .75rem;border-radius:.5rem;color:var(--color-foreground-primary);text-decoration:none;font-size:.92rem}
+.st-panel-link:hover{background:var(--color-background-hover)}
+.st-panel-link[aria-current=page]{color:var(--site-accent-ink);font-weight:600}
+
+.st-cta{margin-left:auto;flex-shrink:0;background:var(--site-accent);color:#fff!important;text-decoration:none;padding:.55rem 1.1rem;border-radius:.6rem;font-weight:600;font-size:.95rem;box-shadow:0 6px 18px -8px var(--site-accent)}
+.st-cta:hover{background:color-mix(in srgb,var(--site-accent) 88%,black)}
+
+.st-mobile{display:none;position:relative}
+.st-mobile>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.5rem;color:var(--color-foreground-primary)}
+.st-mobile>summary::-webkit-details-marker{display:none}
+.st-mobile-panel{position:absolute;right:0;top:calc(100% + .5rem);width:min(20rem,calc(100vw - 2rem));max-height:calc(100vh - 6rem);overflow:auto;padding:.5rem;background:var(--color-background-primary);border:1px solid var(--color-background-border);border-radius:var(--st-radius);box-shadow:0 12px 32px -12px rgba(15,23,32,.3);z-index:120}
+.st-mobile-panel ul{list-style:none;margin:0;padding:0}
+.st-mobile-title{margin:.6rem .75rem .2rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--color-foreground-muted)}
+.st-mobile-top{font-weight:600}
+.st-mobile-cta{display:block;margin:.25rem .25rem .5rem;text-align:center;background:var(--site-accent);color:#fff!important;text-decoration:none;padding:.6rem 1rem;border-radius:.6rem;font-weight:600}
+
+/* ---- Furo layout below the sticky header ---- */
+.sidebar-drawer{border-right:1px solid var(--color-background-border)}
+.sidebar-sticky,.toc-sticky{top:var(--st-header-h);height:calc(100vh - var(--st-header-h))}
+.sidebar-brand{padding:1.5rem 1rem .5rem}
+.sidebar-brand-text{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--color-foreground-muted);text-align:left}
+.sidebar-search-container{margin:.5rem 1rem 1rem;border:1px solid var(--color-background-border);border-radius:.6rem;background:var(--color-sidebar-search-background)}
+.sidebar-search-container:focus-within{border-color:var(--site-accent)}
+.sidebar-search{border:0;background:transparent}
+.sidebar-tree .reference{border-radius:.5rem;margin:0 .5rem 0 .25rem;padding-top:.4rem;padding-bottom:.4rem}
+.sidebar-tree .toctree-l1>.reference{font-weight:550}
+.sidebar-tree .current-page>.reference{color:var(--site-accent-ink);font-weight:600}
+.sidebar-tree label{border-radius:.4rem}
+.toc-title{font-weight:600;letter-spacing:.08em}
+.toc-tree li.scroll-current>.reference{color:var(--site-accent-ink);font-weight:600}
+
+/* ---- content ---- */
+article[role=main]{line-height:1.7}
+article h1{font-size:2.6rem;line-height:1.1;letter-spacing:-.035em;font-weight:700;margin-top:1.5rem}
+article h2{font-size:1.65rem;letter-spacing:-.025em;font-weight:700;margin-top:2.75rem}
+article h3{font-size:1.2rem;letter-spacing:-.015em;font-weight:650}
+article[role=main] a{color:var(--color-foreground-primary);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--site-accent) 70%,transparent);text-underline-offset:.2em;text-decoration-thickness:1px}
+article[role=main] a:hover{color:var(--site-accent-ink);text-decoration-thickness:2px}
+article[role=main] a.headerlink{text-decoration:none}
+article li{margin:.1rem 0}
+article li::marker{color:var(--color-foreground-muted)}
+
+article table.docutils{border:1px solid var(--color-table-border);border-radius:var(--st-radius);border-collapse:separate;border-spacing:0;overflow:hidden;box-shadow:none;font-size:.93rem}
+article table.docutils th{background:var(--color-table-header-background);font-weight:600;text-align:left;border:0;border-bottom:1px solid var(--color-table-border)}
+article table.docutils td{border:0;border-bottom:1px solid var(--color-table-border)}
+article table.docutils tr:last-child td{border-bottom:0}
+article table.docutils td,article table.docutils th{padding:.65rem .9rem}
+
+.admonition{border-radius:var(--st-radius);border:1px solid var(--color-background-border);box-shadow:none;font-size:.95rem}
+.admonition>.admonition-title{background:transparent!important;font-weight:650}
+.admonition.note,.admonition.seealso{--color-admonition-title--note:var(--color-foreground-secondary);--color-admonition-title-background--note:transparent;--color-admonition-title--seealso:var(--color-foreground-secondary)}
+
+div[class*=highlight-]{border:1px solid var(--color-background-border);border-radius:var(--st-radius);box-shadow:none;overflow:hidden}
+.highlight pre{padding:1rem 1.1rem;font-size:.85rem;line-height:1.6}
+code.literal{border-radius:.35rem;padding:.1em .35em;font-size:.86em;border:1px solid var(--color-background-border)}
+
+.related-pages{gap:1rem}
+.related-pages a{border:1px solid var(--color-background-border);border-radius:var(--st-radius);padding:.9rem 1.1rem;text-decoration:none}
+.related-pages a:hover{border-color:var(--site-accent)}
+.related-pages .title{color:var(--color-foreground-primary);font-weight:600}
+.bottom-of-page{border-top:0;padding-bottom:1rem}
+.bottom-of-page .left-details{visibility:hidden}
+
+/* ---- footer ---- */
+.st-footer{background:var(--st-footer);color:rgba(255,255,255,.7);font-size:.9rem;margin-top:2rem}
+.st-footer a{color:rgba(255,255,255,.7);text-decoration:none}
+.st-footer a:hover{color:#fff}
+.st-footer-cols{align-items:flex-start;flex-wrap:wrap;gap:2.5rem;padding-top:3.5rem;padding-bottom:3rem}
+.st-footer-cols>div{flex:1 1 9rem}
+.st-footer-cols .st-footer-brand{flex:1.6 1 15rem}
+.st-footer-brand img{height:28px;width:auto}
+.st-footer-mark{display:inline-flex;align-items:center;gap:.6rem;color:#fff;font-weight:600;font-size:1.05rem}
+.st-footer-mark img{height:34px}
+.st-footer-brand p{max-width:20rem;line-height:1.6}
+.st-footer h2{color:#fff;font-size:.9rem;font-weight:600;margin:0 0 .8rem}
+.st-footer ul{list-style:none;margin:0;padding:0}
+.st-footer li{margin:.55rem 0}
+.st-footer li span{color:#fff}
+.st-footer-bottom{border-top:1px solid rgba(255,255,255,.1);font-size:.8rem}
+.st-footer-bottom .st-container{justify-content:space-between;padding-top:1.2rem;padding-bottom:1.2rem}
+.st-footer-bottom p{margin:0}
+.st-footer-legal{display:flex;gap:1.5rem}
+
+/* ---- small screens ---- */
+@media (max-width:67em){
+  .st-nav,.st-netbar-nav,.st-netbar-sep,.st-netbar-contact{display:none}
+  .st-mobile{display:block;margin-left:.25rem}
+  /* the site header stays reachable; Furo's own bar sticks below it */
+  .mobile-header{top:var(--st-header-h)}
+  .sidebar-sticky,.toc-sticky{top:0;height:100vh}
+  /* Furo's drawers and their dimming sit above the site header */
+  .sidebar-drawer,.toc-drawer{z-index:160}
+  .sidebar-overlay,.toc-overlay{z-index:150}
+  .st-mobile>summary{width:auto;gap:.35rem;padding:0 .6rem;border:1px solid var(--color-background-border);font-size:.9rem;font-weight:500}
+  .st-mobile[open]>summary{background:var(--color-background-hover)}
+  .st-mobile-panel{position:fixed;left:.5rem;right:.5rem;top:calc(var(--st-header-h) + .25rem);width:auto;max-height:calc(100vh - var(--st-header-h) - 1rem);max-height:calc(100dvh - var(--st-header-h) - 3.5rem);overscroll-behavior:contain}
+  .st-container{padding:0 1rem;gap:1rem}
+}
+@media (max-width:46em){
+  .st-cta{padding:.45rem .8rem;font-size:.85rem}
+  article h1{font-size:2rem}
+}
+@media (max-width:24em){.st-cta{display:none}.st-mobile{margin-left:auto}}
+@media print{.st-netbar,.st-header,.st-footer,.st-skip{display:none}}

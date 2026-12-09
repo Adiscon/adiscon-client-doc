@@ -29,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from conf_common import (
+    configure_site_theme,
     configure_builder_extensions,
     configure_pdf_defaults,
     enable_event_id_artifacts,
@@ -228,6 +229,9 @@ elif importlib.util.find_spec("furo") is not None:
 else:
     html_theme = "alabaster"
     html_theme_options = {}
+
+# Website header, footer and colours (HTML builds with Furo only).
+configure_site_theme(globals(), "winsyslog")
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
