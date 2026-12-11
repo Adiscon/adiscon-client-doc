@@ -34,6 +34,7 @@ Deployment and administration
    faq/cross-upgrade-v17-to-v19-installer
    faq/copying-configuration
    ../shared/faq/remote-administration-and-browser-based-review
+   ../shared/faq/hybrid-syslog-tls
    faq/printable-manual
    faq/unc-path-support
    faq/database-formats

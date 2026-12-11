@@ -162,6 +162,7 @@ _raw_exclude_patterns = [
     'monitorwareconcepts.rst','mwagent/*.rst','index.winsyslog-j.rst',
     'faq/*.rst','mwagentspecific/faq/*.rst',
     'shared/faq/palo-alto-log-format-change.rst',
+    'shared/faq/hybrid-syslog-tls.rst',
     'shared/partials/installation-overview.rst',
     'shared/partials/shutdown-protection-timeout.rst',
     'shared/errata/err-2026-002-cross-generation-installer-upgrade.rst',
