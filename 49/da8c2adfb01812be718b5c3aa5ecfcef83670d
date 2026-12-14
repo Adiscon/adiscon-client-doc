@@ -1,0 +1,19 @@
+source/shared/errata/err-2026-003-tls-forwarding-stall.rst
+  s_3f482a3c20bc7d::t_d8bfd7c2c1612f 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "49da8c2adfb01812be718b5c3aa5ecfcef83670d",
+  "prompts": {},
+  "sessions": {
+    "s_3f482a3c20bc7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff3ae58c-1cf2-4ae3-9fbd-f0e6e598f47e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
