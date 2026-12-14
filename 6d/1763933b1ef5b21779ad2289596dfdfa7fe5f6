@@ -1,0 +1,79 @@
+source/shared/errata/err-2026-021-metrics-request-resources.rst
+  s_3f482a3c20bc7d::t_94863a88abf6a8 1-70
+source/shared/errata/err-2026-022-postprocess-message-replacement.rst
+  s_3f482a3c20bc7d::t_a1f94cf6ac5bf3 1-66
+source/shared/errata/err-2026-023-normalize-event-json-null.rst
+  s_3f482a3c20bc7d::t_9060c130d619af 1-67
+source/shared/errata/err-2026-024-w3c-long-field-names.rst
+  s_3f482a3c20bc7d::t_92b7bee2bc5924 1-63
+source/shared/errata/err-2026-025-eventlog-v1-binary-data.rst
+  s_3f482a3c20bc7d::t_3604192db8a78d 1-67
+source/shared/errata/err-2026-026-compute-status-variable-stall.rst
+  s_3f482a3c20bc7d::t_d68a5c8e3c281a 1-68
+source/shared/errata/err-2026-027-postprocess-wildcard-delay.rst
+  s_3f482a3c20bc7d::t_cfd5cf3014b208 1-63
+source/shared/errata/err-2026-028-eventlog-v1-damaged-backup-files.rst
+  s_3f482a3c20bc7d::t_31c65d0bae5f78 1-66
+source/shared/errata/err-2026-029-database-monitor-csv.rst
+  s_3f482a3c20bc7d::t_98dc317f2ee336 1-62
+source/shared/errata/err-2026-030-snmp-monitor-error-data.rst
+  s_3f482a3c20bc7d::t_b12b7f8c9bb4d0 1-65
+source/shared/errata/err-2026-031-database-monitor-partial-text.rst
+  s_3f482a3c20bc7d::t_0ec14d7c218ed4 1-64
+source/shared/errata/err-2026-032-cached-event-property-names.rst
+  s_3f482a3c20bc7d::t_8aec04a62fd68a 1-73
+source/shared/errata/err-2026-033-standard-only-structured-output.rst
+  s_3f482a3c20bc7d::t_47bbe4ce1f4032 1-66
+source/shared/errata/err-2026-034-json-property-names.rst
+  s_3f482a3c20bc7d::t_1844e840acce7f 1-65
+source/shared/errata/err-2026-035-mail-body-leading-period.rst
+  s_3f482a3c20bc7d::t_64706d769237e3 1-65
+source/shared/errata/err-2026-036-mail-subject-line-breaks.rst
+  s_3f482a3c20bc7d::t_373de85606aac6 1-63
+source/shared/errata/err-2026-037-rest-output-header-values.rst
+  s_3f482a3c20bc7d::t_53bd03fb146de4 1-70
+source/shared/errata/err-2026-038-setp-many-fields.rst
+  s_3f482a3c20bc7d::t_aefc2e9434cb9e 1-62
+source/shared/errata/err-2026-039-out-of-range-event-dates.rst
+  s_3f482a3c20bc7d::t_7c4aeb24cb4ecf 1-67
+source/shared/errata/err-2026-040-eventlog-v1-directory-class-conversion.rst
+  s_3f482a3c20bc7d::t_f456a58ffc7b08 1-66
+source/shared/errata/err-2026-041-regex-filter-processing-time.rst
+  s_3f482a3c20bc7d::t_3ffd7f01c95b0a 1-71
+source/shared/errata/err-2026-042-eventlog-v1-concurrent-name-conversion.rst
+  s_3f482a3c20bc7d::t_e84f91c98c7df1 1-66
+source/shared/errata/err-2026-043-eventlog-v1-malformed-account-ids.rst
+  s_3f482a3c20bc7d::t_6d790c76630acb 1-65
+source/shared/errata/err-2026-044-eventlog-v1-sid-message-lookup.rst
+  s_3f482a3c20bc7d::t_c162cfb62dd2c5 1-66
+source/shared/errata/err-2026-045-http-request-referer.rst
+  s_3f482a3c20bc7d::t_5adb93be409cdf 1-63
+source/shared/errata/err-2026-046-rest-oversized-responses.rst
+  s_3f482a3c20bc7d::t_d705444478900d 1-64
+source/shared/errata/err-2026-047-echo-request-malformed-reply.rst
+  s_3f482a3c20bc7d::t_a1b173bc5ba9c7 1-64
+source/shared/errata/err-2026-048-eventlog-v1-parameter-cleanup.rst
+  s_3f482a3c20bc7d::t_6b8abad1e63569 1-66
+source/shared/errata/err-2026-049-eventlog-v2-user-identity.rst
+  s_3f482a3c20bc7d::t_73904dbcbf2bdf 1-65
+source/shared/errata/err-2026-050-mail-send-failure-memory.rst
+  s_3f482a3c20bc7d::t_b0d963563c143b 1-65
+source/shared/errata/index.rst
+  s_3f482a3c20bc7d::t_c0ef162c3498c0 71-238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6d1763933b1ef5b21779ad2289596dfdfa7fe5f6",
+  "prompts": {},
+  "sessions": {
+    "s_3f482a3c20bc7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff3ae58c-1cf2-4ae3-9fbd-f0e6e598f47e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
