@@ -64,6 +64,11 @@
    * `ERR-2026-006: EventReporter may not find the default license file
      <err-2026-006-eventreporter-default-license.html>`__
 
+.. only:: (mwagent or winsyslog or winsyslog_j or eventreporter) and errata_preview
+
+   * `ERR-2026-007: ODBC database batches can lose rows during service
+     shutdown <err-2026-007-odbc-shutdown-batch.html>`__
+
 .. only:: (winsyslog or winsyslog_j or mwagent or rsyslog) and errata_preview
 
    * `ERR-2026-020: A service may not find its default license file
