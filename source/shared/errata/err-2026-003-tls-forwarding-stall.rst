@@ -35,7 +35,7 @@
    The following released service builds are confirmed affected:
 
    - **WinSyslog:** ``26.07.0.768``, ``26.08.0.773``, and ``26.09.0.774``
-   - **MonitorWare Agent:** ``26.07.0.683``, ``26.08.0.688``, and
+   - **MonitorWare** **Agent:** ``26.07.0.683``, ``26.08.0.688``, and
      ``26.09.0.689``
    - **EventReporter:** ``26.07.0.603``, ``26.08.0.608``, and ``26.09.0.609``
    - **rsyslog Windows Agent:** ``26.07.0.347``, ``26.08.0.352``,
