@@ -1,0 +1,35 @@
+source/shared/errata/err-2026-051-w3c-repeated-metadata.rst
+  s_f035e1deb5e315::t_b128d8882dcef8 1-66
+source/shared/errata/err-2026-052-filemonitor-regex-separator-checkpoint.rst
+  s_f035e1deb5e315::t_7597bc323b2a38 1-70
+source/shared/errata/err-2026-053-filemonitor-failed-batch-records.rst
+  s_f035e1deb5e315::t_5e85c9b23dfabe 1-70
+source/shared/errata/err-2026-054-filemonitor-regex-separator-delay.rst
+  s_f035e1deb5e315::t_59f05d15273cfe 1-70
+source/shared/errata/index.rst
+  s_3f482a3c20bc7d::t_72a7837932da6d 239-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "53ba04770d460417c1f23ea19dee7b98eaed1fa9",
+  "prompts": {},
+  "sessions": {
+    "s_3f482a3c20bc7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff3ae58c-1cf2-4ae3-9fbd-f0e6e598f47e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    },
+    "s_f035e1deb5e315": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fcb5edfd-c63a-4265-80af-02bf35a40655",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
