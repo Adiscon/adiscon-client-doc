@@ -236,3 +236,26 @@
 
    * `ERR-2026-050: Failed email transmissions can increase service memory use
      <err-2026-050-mail-send-failure-memory.html>`__
+
+.. only:: (mwagent or rsyslog) and errata_preview
+
+   * `ERR-2026-051: W3C log monitoring may stop when log metadata lines repeat
+     <err-2026-051-w3c-repeated-metadata.html>`__
+
+.. only:: (mwagent or rsyslog) and errata_preview
+
+   * `ERR-2026-052: File Monitor may skip records when regular-expression
+     message separators are used
+     <err-2026-052-filemonitor-regex-separator-checkpoint.html>`__
+
+.. only:: (mwagent or rsyslog) and errata_preview
+
+   * `ERR-2026-053: File Monitor may skip records of a batch that failed
+     processing
+     <err-2026-053-filemonitor-failed-batch-records.html>`__
+
+.. only:: (mwagent or rsyslog) and errata_preview
+
+   * `ERR-2026-054: Certain regular-expression message separators may delay
+     File Monitor collection
+     <err-2026-054-filemonitor-regex-separator-delay.html>`__
