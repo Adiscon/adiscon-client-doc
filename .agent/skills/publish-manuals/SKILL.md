@@ -21,6 +21,16 @@ user. Do not guess a host or a remote directory.
 `MANUALS_TRANSPORT` must be `sftp`. The script then uses only `scp` and `sftp`.
 Do not call `ssh` with a remote command. Do not put passwords in the command.
 
+## Release branch routing
+
+For v26 backports and releases, use `main-v26-maintenance` in the runtime,
+legacy client, new client, manuals, and `adiscon-setups` repositories. For v27
+and later, use `main` in the four product repositories and
+`adiscon-installer/main` for installers. Preserve the existing classic setup
+source mappings and its `legacy-oldlic` route. Verify the
+actual checkout and branch of every input before editing, building, or
+publishing; do not assume a sibling checkout is on the intended branch.
+
 ## Manuals
 
 Build and upload these five manuals. `winsyslog` is the English manual.
@@ -50,7 +60,7 @@ Read `version` from these five files. All five must be identical:
 - `winsyslog-j/conf.py`
 
 Accept `YY.MM` or `YYYY.MM`. Backports normally do not require a manual
-change; when documentation is needed, update the main manual. The upload
+change; when documentation is needed, update the release branch manual. The upload
 script does not support a separate numbered patch version or patch PDF name.
 
 Form the token from the two-digit year followed
