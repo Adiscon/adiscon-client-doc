@@ -2,7 +2,7 @@
 REM Build HTMLHelp sources and compile all CHM files under build\chm\*\*.hhp
 REM Requires: Windows venv (setup_venv.bat), hhc.exe
 REM Optional: sibling ..\adiscon-client checkout for five client output copies
-REM Override: set HHC=C:\path\to\hhc.exe
+REM Overrides: set HHC=C:\path\to\hhc.exe and CLIENT_ROOT=C:\path\to\adiscon-client
 REM After a WSL source build, run: build-chm.bat --compile-only
 
 cd /d "%~dp0"
@@ -13,7 +13,7 @@ setlocal DisableDelayedExpansion
 
 set "VENV_PY=%~dp0venv\Scripts\python.exe"
 set "CHM_ROOT=%~dp0build\chm"
-for %%I in ("%~dp0..\adiscon-client") do set "CLIENT_ROOT=%%~fI"
+if not defined CLIENT_ROOT for %%I in ("%~dp0..\adiscon-client") do set "CLIENT_ROOT=%%~fI"
 if defined HHC (
     set "HHC_PATH=%HHC%"
 ) else (
