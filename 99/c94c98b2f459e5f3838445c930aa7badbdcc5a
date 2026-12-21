@@ -1,0 +1,25 @@
+.agent/skills/publish-manuals/SKILL.md
+  s_110cc8460e25cd::t_138feeea1e8cf3 24-33,63
+.agent/skills/rebuild-chm/SKILL.md
+  s_110cc8460e25cd::t_332bd6f5b7d123 11-20,33-36,61,81
+.agent/skills/update-buildnumbers/SKILL.md
+  s_110cc8460e25cd::t_51332942d4f7a1 11-20,25,58-60
+build-chm.bat
+  s_110cc8460e25cd::t_d4b99d5acbd39d 5,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "99c94c98b2f459e5f3838445c930aa7badbdcc5a",
+  "prompts": {},
+  "sessions": {
+    "s_110cc8460e25cd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29826-6cad-7d92-8486-ce2e7b825556",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
