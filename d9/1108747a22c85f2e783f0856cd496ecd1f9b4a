@@ -1,0 +1,27 @@
+eventreporter/conf.py
+  s_c987751f433141::t_62b39484d99ef4 88,90
+mwagent/conf.py
+  s_c987751f433141::t_aafc18b0b8a3cf 88,90
+rsyslog/conf.py
+  s_c987751f433141::t_a9eb99ff895a3d 88,90
+winsyslog-j/conf.py
+  s_c987751f433141::t_3a71d78db35f62 90,92
+winsyslog/conf.py
+  s_c987751f433141::t_f50a08dfd36381 89,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d91108747a22c85f2e783f0856cd496ecd1f9b4a",
+  "prompts": {},
+  "sessions": {
+    "s_c987751f433141": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "859f4bc9-0d24-402b-8e54-5fc739f007a8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@adiscon.com>"
+    }
+  }
+}
