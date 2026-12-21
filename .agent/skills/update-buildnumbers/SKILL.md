@@ -8,11 +8,21 @@ description: Update the synchronized Sphinx manual versions for this documentati
 Use this skill when asked to update, bump, or align the documented release
 versions for this repository.
 
+## Release branch routing
+
+For v26 backports and releases, use `main-v26-maintenance` in the runtime,
+legacy client, new client, manuals, and `adiscon-setups` repositories. For v27
+and later, use `main` in the four product repositories and
+`adiscon-installer/main` for installers. Preserve the existing classic setup
+source mappings and its `legacy-oldlic` route. Verify the
+actual checkout and branch of every input before editing, building, or
+publishing; do not assume a sibling checkout is on the intended branch.
+
 ## Version format and scope
 
 This repository stores the main manual version as `YY.MM` in each product's
 `conf.py`. Backports normally do not require a manual change. When a backport
-does require documentation, update the main manual; do not create or assume a
+does require documentation, update the manual on the release branch; do not create or assume a
 separate patch manual or change its version merely because of the backport.
 The manual version does not store a per-build counter or a fourth component.
 Do not invent or increment a build number here. If the request explicitly
@@ -45,7 +55,9 @@ version parity.
    invocation of this skill authorizes aligning all six manuals to that
    current-month version, so do not ask for confirmation solely because the
    user omitted a target. If the user specifies a release date or version that
-   conflicts with the current month, use the user's explicit target.
+   conflicts with the current month, use the user's explicit target. For a
+   maintenance release, preserve its intended release version rather than
+   advancing the manual to the current calendar month.
 3. Update the `version` and `release` assignments in the requested
    configuration files. Unless the user requests a narrower scope, update all
    six. If either WinSyslog manual is in scope, include both English and

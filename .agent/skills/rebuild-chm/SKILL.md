@@ -8,6 +8,16 @@ description: Rebuild this repository's six HTML Help manuals by generating HTMLH
 Use this skill when asked to rebuild or regenerate the `.chm` help files in
 this documentation repository.
 
+## Release branch routing
+
+For v26 backports and releases, use `main-v26-maintenance` in the runtime,
+legacy client, new client, manuals, and `adiscon-setups` repositories. For v27
+and later, use `main` in the four product repositories and
+`adiscon-installer/main` for installers. Preserve the existing classic setup
+source mappings and its `legacy-oldlic` route. Verify the
+actual checkout and branch of every input before editing, building, or
+publishing; do not assume a sibling checkout is on the intended branch.
+
 ## Build layout
 
 The six Sphinx projects are `eventreporter`, `mwagent`, `rsyslog`,
@@ -20,7 +30,10 @@ outputs by naming the Japanese root copy `WinSyslog-J.chm`.
 
 When the sibling checkout `../adiscon-client` is present, five of the CHMs are
 copied to product output folders expected by its build. SyslogViewer has no
-corresponding destination there. The CHMs can still be built without the
+corresponding destination there. Set `CLIENT_ROOT` to an absolute path for the intended client checkout
+when the intended checkout is elsewhere. Confirm it is on the release branch
+before running the script: copies overwrite files there. The CHMs can still be
+built without the
 sibling checkout; in that case, the script warns and skips those five copies.
 
 The repository's `build-chm.bat` supports both a full Windows build and a
@@ -45,7 +58,7 @@ without rebuilding the sources.
    or the `\\wsl.localhost\...` path when the checkout is in the WSL
    filesystem. The Windows compiler must use this Windows path to reach the
    `.hhp` files. If you need the five client copies, confirm that the sibling
-   `../adiscon-client` checkout exists.
+   intended client checkout exists and is on the correct branch.
 2. In WSL, activate the repository's Linux virtual environment and build all
    HTMLHelp sources with strict Sphinx warnings:
 
@@ -65,6 +78,7 @@ without rebuilding the sources.
 
    ```powershell
    $repo = '<Windows checkout path printed in WSL>'
+   $env:CLIENT_ROOT = '<verified client checkout>'
    & "$repo\build-chm.bat" --compile-only
    ```
 
