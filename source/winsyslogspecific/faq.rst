@@ -26,6 +26,7 @@ Operation and troubleshooting
    faq/two-date-stamps
    faq/event-id-1011
    faq/cross-upgrade-v16-to-v18-installer
+   ../shared/faq/service-start-domain-account
    ../shared/faq/file-handle-conflicts-duplicate-paths
    ../shared/faq/high-load-performance-worker-threads
    ../shared/faq/mariadb-odbc-support
