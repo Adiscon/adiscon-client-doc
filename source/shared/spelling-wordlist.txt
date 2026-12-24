@@ -1956,3 +1956,4 @@ Add-MailboxPermission
 Add-RecipientPermission
 FullAccess
 SendAs
+gMSA

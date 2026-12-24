@@ -38,9 +38,9 @@ Details
 * Administrators have reported this error after a reboot with an account entered
   as ``user@domain``, while the same account entered as ``DOMAIN\user`` worked.
   This is practical experience, not documented Windows behavior.
-* The **Recovery** tab does not reliably solve this problem. Windows describes
-  recovery actions for a service that was running and ended unexpectedly. Here,
-  the sign-in fails before the service runs.
+* Do not rely on the **Recovery** tab to solve this problem. Its actions apply
+  when a service fails. Here, the sign-in fails before the service process
+  starts, so a recovery action may not run.
 
 Action path
 -----------
@@ -48,6 +48,9 @@ Action path
 1. Open the Windows Services console and the properties of the service.
 2. On the **Log On** tab, check the account. If it is entered as
    ``user@domain``, change it to ``DOMAIN\user`` and enter the password again.
+   This applies to normal domain user accounts. Enter a group managed service
+   account (gMSA) as ``DOMAIN\name$`` and leave the password fields empty,
+   because Windows manages its password.
 3. On the **General** tab, set the startup type to
    **Automatic (Delayed Start)**.
 4. Plan a reboot and check that the service is running afterwards.
@@ -66,8 +69,8 @@ Important notes
 * Do not change to the Local System account if the service writes to a network
   share. Local System uses the computer account on the network, and that account
   normally has no permission on the share.
-* When the password of the account changes, update it in the service properties
-  on every server.
+* When the password of a normal domain user account changes, update it in the
+  service properties on every server.
 * If possible, do not restart the domain controllers at the same time as the
   servers that run the service.
 * An upgrade does not prevent this error, because Windows performs the sign-in.
