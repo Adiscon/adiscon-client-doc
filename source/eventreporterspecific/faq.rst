@@ -21,6 +21,7 @@ Operation and troubleshooting
    faq/cluster-server-support
    faq/export-settings-support-call
    faq/cross-upgrade-v17-to-v19-installer
+   ../shared/faq/service-start-domain-account
    ../shared/faq/file-handle-conflicts-duplicate-paths
    ../shared/faq/mariadb-odbc-support
 

@@ -42,6 +42,7 @@ Operation and troubleshooting
    faq/openssl-cve-impact
    faq/mwagent-iot2025-support
    faq/cross-upgrade-v13-to-v15-installer
+   ../shared/faq/service-start-domain-account
    ../shared/faq/file-handle-conflicts-duplicate-paths
    ../shared/faq/high-load-performance-worker-threads
    ../shared/faq/mariadb-odbc-support

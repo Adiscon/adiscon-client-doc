@@ -37,5 +37,6 @@ Action path
 Related information
 -------------------
 
+* :ref:`shared-service-start-domain-account`
 * :doc:`../../mwagentspecific/a-fileoptions`
 * :doc:`../tutorial-write-to-file`
