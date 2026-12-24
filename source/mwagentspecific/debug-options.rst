@@ -62,6 +62,11 @@ Enable Debug output into file
   unchecked, no debug log is written. For performance reasons, it is highly
   recommended that this box is unchecked during normal operations.
 
+  Scheduled for version 27.01: if the service has to skip debug messages, for
+  example because the file is blocked for several seconds, a later line in the
+  debug log states how many. Search for ``debug messages skipped``. The debug
+  log is incomplete before that line, but event processing is not affected.
+
 
 File and path name
 ^^^^^^^^^^^^^^^^^^
