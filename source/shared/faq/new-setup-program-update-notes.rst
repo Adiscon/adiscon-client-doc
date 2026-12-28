@@ -39,10 +39,14 @@ An update with the new setup program keeps:
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
    The new setup program no longer installs Adiscon LogAnalyzer. During an
-   update it removes the ``loganalyzer`` folder from the installation folder.
+   update it removes all LogAnalyzer files that the previous installer
+   placed in the ``loganalyzer`` folder of the installation folder. This
+   includes files that you changed afterwards. Files that you added
+   yourself, such as ``config.php``, stay in place, but LogAnalyzer no
+   longer runs from that folder.
 
-   If you run LogAnalyzer from that folder, or keep your own files there,
-   such as ``config.php``, copy them to another location before you update.
+   If you run LogAnalyzer from that folder, copy the whole folder to another
+   location before you update.
    Download LogAnalyzer from the
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_ and run
    it from a folder outside the installation folder.
