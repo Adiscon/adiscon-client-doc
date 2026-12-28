@@ -1,0 +1,105 @@
+:orphan:
+
+.. _new-setup-program-update-notes:
+
+What should I know before updating with the new setup program?
+==============================================================
+
+Question
+--------
+
+A new setup program replaces the previous installer. What is kept during an
+update, and what do I need to prepare?
+
+Answer
+------
+
+The new setup program keeps the configuration, the license information, the
+service account, and the service start type. A few items are not carried
+over. Check the points on this page before you update, and always start the
+setup program itself instead of an MSI file taken from it.
+
+Details
+-------
+
+What is kept
+~~~~~~~~~~~~
+
+An update with the new setup program keeps:
+
+- the configuration, whether it is stored in the registry or in a
+  configuration file
+- the license information
+- the account and the start type of the service
+- the installation folder
+
+.. only:: winsyslog or winsyslog_j
+
+   LogAnalyzer is no longer included
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   The new setup program no longer installs Adiscon LogAnalyzer. During an
+   update it removes the ``loganalyzer`` folder from the installation folder.
+
+   If you run LogAnalyzer from that folder, or keep your own files there,
+   such as ``config.php``, copy them to another location before you update.
+   Download LogAnalyzer from the
+   `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_ and run
+   it from a folder outside the installation folder.
+
+.. only:: rsyslog
+
+   Settings of the Configuration Client
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   The Configuration Client stores its own settings in the profile of the
+   Windows user. An update does not carry these settings over. The configuration of the
+   service is not affected.
+
+   If the service runs under a user account instead of Local System, the
+   setup program asks for the password of that account during the update. A
+   silent update is not possible in this case.
+
+.. only:: eventreporter
+
+   Installations for a single user
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Earlier installers registered the product only for the installing user
+   when they were run silently, or when **Only for me** was selected in the
+   wizard. The new setup program does not update such an installation and
+   ends without changing the system.
+
+   To update in this case:
+
+   1. Export the configuration in the Configuration Client and store the
+      file outside the installation folder.
+   2. Sign in with the account that installed the product, and remove it in
+      the Windows list of installed apps.
+   3. Run the new setup program.
+   4. Import the configuration.
+
+Limits
+~~~~~~
+
+- The setup program does not replace an installation of the same or a newer
+  version.
+- A switch between the international and the Japanese edition of a product
+  is not possible in place. Remove the installed edition first.
+- If a log file written by the product remains in the installation folder
+  after the product was removed, a new installation into the same folder is
+  refused. Move the log file away or choose another folder.
+
+Action path
+-----------
+
+1. Export the configuration in the Configuration Client as a backup.
+2. Check the product-specific points above.
+3. Run the setup program with administrative rights.
+4. Verify that the service runs and that the configuration is unchanged.
+
+Related information
+-------------------
+
+- For rolling out one configuration to several systems, see the FAQ on
+  repeatable deployment in this manual.

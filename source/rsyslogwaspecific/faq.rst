@@ -26,6 +26,7 @@ Deployment and administration
    :maxdepth: 1
 
    faq/repeatable-deployment
+   ../shared/faq/new-setup-program-update-notes
    faq/cross-upgrade-v6-to-v8-installer
    faq/copying-configuration
    faq/printable-manual

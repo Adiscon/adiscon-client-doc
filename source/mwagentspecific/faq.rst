@@ -20,6 +20,7 @@ Deployment and licensing
    faq/repeatable-deployment
    faq/repeatable-update-deployment
    faq/repeatable-deployment-vs-repeatable-update-deployment
+   ../shared/faq/new-setup-program-update-notes
    faq/cross-upgrade-v13-to-v15-installer
    faq/cluster-server-support
    faq/database-formats
