@@ -96,6 +96,22 @@ An update with the new setup program keeps:
    3. Run the new setup program.
    4. Import the configuration.
 
+A configuration file left behind blocks a new installation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This point concerns a new installation, not an update. If a product
+configuration file from an earlier installation still exists in the
+product folder under ``C:\ProgramData\Adiscon``, the setup program stops
+before it changes anything and names the file. The previous installer
+continued in this situation and switched the service to that file without
+notice.
+
+The file remains when you uninstall a version installed with the previous
+installer. It also remains when you uninstall while the service uses the
+registry or another configuration file. Before the new installation, move
+the named file to another folder. Take this into account for unattended
+installations.
+
 Limits
 ~~~~~~
 
