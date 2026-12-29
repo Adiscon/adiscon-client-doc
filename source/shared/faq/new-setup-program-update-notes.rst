@@ -33,7 +33,7 @@ An update with the new setup program keeps:
 - the account and the start type of the service
 - the installation folder
 
-.. only:: eventreporter
+.. only:: eventreporter or mwagent or rsyslog
 
    The service starts after a new installation
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
