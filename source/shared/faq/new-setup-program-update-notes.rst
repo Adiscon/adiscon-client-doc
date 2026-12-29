@@ -33,6 +33,19 @@ An update with the new setup program keeps:
 - the account and the start type of the service
 - the installation folder
 
+.. only:: eventreporter
+
+   The service starts after a new installation
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   After a new installation the setup program starts the service. The
+   previous installer left the service stopped until you started it or
+   restarted Windows. If the service must stay stopped, clear the option to
+   start the service in the setup wizard, or pass ``--start-service no``
+   when you run the setup program silently. The service remains set to
+   start automatically with Windows. An update does not change whether
+   the service runs.
+
 .. only:: winsyslog or winsyslog_j
 
    LogAnalyzer is no longer included
