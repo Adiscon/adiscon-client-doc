@@ -54,7 +54,8 @@ An update with the new setup program keeps:
    The new setup program no longer installs Adiscon LogAnalyzer. If the
    previous installer placed LogAnalyzer in the ``loganalyzer`` folder of
    the installation folder, the setup program asks during an update whether
-   you want to keep that folder or delete it. If you keep it, the folder
+   you want to keep that folder or delete it. Deleting removes all files in
+   the folder, including your own. If you keep it, the folder
    stays unchanged. This includes files that you changed or added, such as
    ``config.php``. An unattended update always keeps the folder and names it
    in its messages.
@@ -64,6 +65,29 @@ An update with the new setup program keeps:
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
 
    When you remove the product, the ``loganalyzer`` folder stays in the
+   installation folder. Delete or move it yourself if you no longer need
+   it. A new installation into the same folder is only possible after
+   that.
+
+.. only:: eventreporter
+
+   LogAnalyzer is no longer included
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   The new setup program no longer installs Adiscon LogAnalyzer. If the
+   previous installer placed LogAnalyzer in the ``phplogcon`` folder of
+   the installation folder, the setup program asks during an update whether
+   you want to keep that folder or delete it. Deleting removes all files in
+   the folder, including your own. If you keep it, the folder
+   stays unchanged. This includes files that you changed or added, such as
+   ``config.php``. An unattended update always keeps the folder and names it
+   in its messages.
+
+   The setup program no longer updates this copy of LogAnalyzer. To get a
+   newer version, download it from the
+   `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
+
+   When you remove the product, the ``phplogcon`` folder stays in the
    installation folder. Delete or move it yourself if you no longer need
    it. A new installation into the same folder is only possible after
    that.
