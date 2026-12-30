@@ -65,7 +65,7 @@ An update with the new setup program keeps:
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
 
    If an update is interrupted, the setup program restores the previous
-   installation. Subfolders of the ``loganalyzer`` folder can then have the
+   installation. Folders below the ``loganalyzer`` folder can then have the
    default access rights. If you assigned your own access rights to
    folders there, check them after an interrupted update.
 
@@ -93,7 +93,7 @@ An update with the new setup program keeps:
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
 
    If an update is interrupted, the setup program restores the previous
-   installation. Subfolders of the ``phplogcon`` folder can then have the
+   installation. Folders below the ``phplogcon`` folder can then have the
    default access rights. If you assigned your own access rights to
    folders there, check them after an interrupted update.
 
