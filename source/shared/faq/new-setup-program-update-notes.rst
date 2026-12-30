@@ -53,8 +53,11 @@ An update with the new setup program keeps:
 
    The new setup program no longer installs Adiscon LogAnalyzer. If the
    previous installer placed LogAnalyzer in the ``loganalyzer`` folder of
-   the installation folder, an update keeps that folder unchanged. This
-   includes files that you changed or added, such as ``config.php``.
+   the installation folder, the setup program asks during an update whether
+   you want to keep that folder or delete it. If you keep it, the folder
+   stays unchanged. This includes files that you changed or added, such as
+   ``config.php``. An unattended update always keeps the folder and names it
+   in its messages.
 
    The setup program no longer updates this copy of LogAnalyzer. To get a
    newer version, download it from the
