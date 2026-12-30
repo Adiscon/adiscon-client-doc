@@ -64,6 +64,11 @@ An update with the new setup program keeps:
    newer version, download it from the
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
 
+   If an update is interrupted, the setup program restores the previous
+   installation. Subfolders of the ``loganalyzer`` folder can then have the
+   default access rights. If you assigned your own access rights to
+   folders there, check them after an interrupted update.
+
    When you remove the product, the ``loganalyzer`` folder stays in the
    installation folder. Delete or move it yourself if you no longer need
    it. A new installation into the same folder is only possible after
@@ -86,6 +91,11 @@ An update with the new setup program keeps:
    The setup program no longer updates this copy of LogAnalyzer. To get a
    newer version, download it from the
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
+
+   If an update is interrupted, the setup program restores the previous
+   installation. Subfolders of the ``phplogcon`` folder can then have the
+   default access rights. If you assigned your own access rights to
+   folders there, check them after an interrupted update.
 
    When you remove the product, the ``phplogcon`` folder stays in the
    installation folder. Delete or move it yourself if you no longer need
