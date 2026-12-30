@@ -64,6 +64,23 @@ An update with the new setup program keeps:
    `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_ and run
    it from a folder outside the installation folder.
 
+.. only:: mwagent or rsyslog or winsyslog or winsyslog_j
+
+   Event source "MonitorWare Reporting Subsystem"
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   The previous installer registered the event source
+   "MonitorWare Reporting Subsystem" in the Windows Application event log.
+   The new setup program no longer registers it, because the service writes
+   its events under its own event source.
+
+   When you remove the product with the new setup program, it also removes
+   this event source if the entry still points to the removed product. Events
+   that were written under this source earlier stay in the event log, but the
+   Event Viewer can no longer show their message text. If another, older
+   Adiscon product on the same machine registered the event source last, the
+   entry stays.
+
 .. only:: rsyslog
 
    Settings of the Configuration Client
