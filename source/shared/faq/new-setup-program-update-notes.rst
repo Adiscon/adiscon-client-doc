@@ -128,9 +128,15 @@ An update with the new setup program keeps:
    Windows user. An update does not carry these settings over. The configuration of the
    service is not affected.
 
+.. only:: mwagent or rsyslog
+
+   Service that runs under a user account
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
    If the service runs under a user account instead of Local System, the
-   setup program asks for the password of that account during the update. A
-   silent update is not possible in this case.
+   setup program asks for the password of that account during the update.
+   An unattended update is not possible in this case. It ends without
+   changing anything and refers you to the setup program's dialog.
 
 .. only:: eventreporter
 
