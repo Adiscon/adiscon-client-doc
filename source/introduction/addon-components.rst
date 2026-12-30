@@ -49,11 +49,12 @@ the enterprise). While initially designed to work with Adiscon's
 MonitorWare product line, you can easily modify it to integrate
 with other solutions.
 
-Adiscon LogAnalyzer is included in the MonitorWare Agent installation
-set; the installer copies it to the machine but does not automatically
-install it. For installation instructions, refer to the documentation
-in the Adiscon LogAnalyzer's ``doc`` folder or see the `online manual
-<https://loganalyzer.adiscon.com/doc/>`_.
+Adiscon LogAnalyzer is a separate download from the
+`Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_. The new
+setup program no longer copies it to the machine. A copy that a previous
+installer placed in the installation folder stays there during an update;
+see :ref:`new-setup-program-update-notes`. For installation instructions,
+see the `online manual <https://loganalyzer.adiscon.com/doc/>`_.
 
 Tools Available from the Tools Folder
 -------------------------------------
