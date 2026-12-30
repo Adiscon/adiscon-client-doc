@@ -46,23 +46,24 @@ An update with the new setup program keeps:
    start automatically with Windows. An update does not change whether
    the service runs.
 
-.. only:: winsyslog or winsyslog_j
+.. only:: mwagent or winsyslog or winsyslog_j
 
    LogAnalyzer is no longer included
    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   The new setup program no longer installs Adiscon LogAnalyzer. During an
-   update it removes all LogAnalyzer files that the previous installer
-   placed in the ``loganalyzer`` folder of the installation folder. This
-   includes files that you changed afterwards. Files that you added
-   yourself, such as ``config.php``, stay in place, but LogAnalyzer no
-   longer runs from that folder.
+   The new setup program no longer installs Adiscon LogAnalyzer. If the
+   previous installer placed LogAnalyzer in the ``loganalyzer`` folder of
+   the installation folder, an update keeps that folder unchanged. This
+   includes files that you changed or added, such as ``config.php``.
 
-   If you run LogAnalyzer from that folder, copy the whole folder to another
-   location before you update.
-   Download LogAnalyzer from the
-   `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_ and run
-   it from a folder outside the installation folder.
+   The setup program no longer updates this copy of LogAnalyzer. To get a
+   newer version, download it from the
+   `Adiscon LogAnalyzer website <https://loganalyzer.adiscon.com>`_.
+
+   When you remove the product, the ``loganalyzer`` folder stays in the
+   installation folder. Delete or move it yourself if you no longer need
+   it. A new installation into the same folder is only possible after
+   that.
 
 .. only:: mwagent or rsyslog or winsyslog or winsyslog_j
 
