@@ -19,6 +19,10 @@ service account, and the service start type. A few items are not carried
 over. Check the points on this page before you update, and always start the
 setup program itself instead of an MSI file taken from it.
 
+Keeping the license information does not make an old license valid for a
+new major version. See "License for the new major version" below before
+you update.
+
 Details
 -------
 
@@ -32,6 +36,43 @@ An update with the new setup program keeps:
 - the license information
 - the account and the start type of the service
 - the installation folder
+
+License for the new major version
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Versions from 26 on use the new Adiscon license format. License keys in
+the old format are not valid for these versions. The update keeps the
+stored license information, but the product does not accept an old key.
+
+.. only:: eventreporter
+
+   This affects updates from EventReporter 19.x and earlier.
+
+.. only:: mwagent
+
+   This affects updates from MonitorWare Agent 15.x and earlier.
+
+.. only:: rsyslog
+
+   This affects updates from rsyslog Windows Agent 8.x and earlier.
+
+.. only:: winsyslog or winsyslog_j
+
+   This affects updates from WinSyslog 18.x and earlier.
+
+Before such an update, the setup program shows a warning and asks whether
+you want to continue. An unattended update cannot ask. It carries out the
+update and repeats the warning in its messages.
+
+Obtain a license in the new format for the product and the new major
+version, and enter it in the Configuration Client after the update. Without
+a valid license the product runs only for the built-in trial period. After
+that period the product is unlicensed.
+
+A license in the new format names the major versions it is valid for. If
+you update from version 26 or later to a higher major version, check that
+your license covers the new major version. The setup program shows a note
+in this case.
 
 .. only:: eventreporter or mwagent or rsyslog
 
