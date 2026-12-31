@@ -157,6 +157,34 @@ An update with the new setup program keeps:
    3. Run the new setup program.
    4. Import the configuration.
 
+Installation folder that ordinary users can write to
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The setup program updates an installation only if accounts other than
+administrators and SYSTEM cannot change the installation folder. This
+typically affects folders directly under a drive, such as
+``C:\Adiscon\WinSyslog``, because Windows lets ordinary users write to new
+folders there. The previous installer accepted such folders.
+
+In this case the setup program stops before it changes anything. The
+message begins with "The installation folder" and says that the folder can
+be changed by accounts other than administrators.
+
+To update such an installation:
+
+1. Open the properties of the installation folder and select **Security**,
+   then **Advanced**.
+2. Select **Disable inheritance** and keep the existing entries.
+3. Remove the write permissions of all accounts other than administrators
+   and SYSTEM. For **Users** and **Authenticated Users** these are usually
+   shown as special permissions to create files and folders, or as
+   **Modify**. Read permissions can stay.
+4. Run the setup program again.
+
+A new installation is only possible into a folder below a protected folder,
+such as ``C:\Program Files``. The setup program refuses a folder directly
+on a drive and a folder below one that ordinary users can write to.
+
 A configuration file left behind blocks a new installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
