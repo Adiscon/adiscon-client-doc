@@ -119,14 +119,13 @@ An update with the new setup program keeps:
    Adiscon product on the same machine registered the event source last, the
    entry stays.
 
-.. only:: rsyslog
+Options of the Configuration Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   Settings of the Configuration Client
-   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-   The Configuration Client stores its own settings in the profile of the
-   Windows user. An update does not carry these settings over. The configuration of the
-   service is not affected.
+The Configuration Client keeps its own options, such as the window size,
+separately for each client version. After an update to a new client
+version these options are back at their defaults. The configuration of the
+service is not affected.
 
 .. only:: mwagent or rsyslog
 
