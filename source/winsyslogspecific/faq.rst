@@ -38,6 +38,7 @@ Deployment and administration
    :maxdepth: 1
 
    faq/repeatable-deployment
+   ../shared/faq/new-setup-program-update-notes
    faq/cross-upgrade-v16-to-v18-installer
    faq/copying-configuration
    ../shared/faq/remote-administration-and-browser-based-review
