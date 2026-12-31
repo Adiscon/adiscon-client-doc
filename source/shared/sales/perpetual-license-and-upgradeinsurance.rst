@@ -39,6 +39,18 @@ additional benefits covered by active UpgradeInsurance.
 **License files:** Current product versions use a ``license.alic`` file from
 Adiscon.
 
+**New major versions:** A license file covers the major versions it was issued
+for. For example, a license for version 26 does not cover version 27. The
+exception is a license file that records an UpgradeInsurance which is still
+active on January 1 (UTC) of the year of the new major version, for example
+January 1, 2027 for version 27. That file also covers the new major version,
+even after the UpgradeInsurance ends later.
+
+Scheduled for version 27.01: the products read the recorded UpgradeInsurance
+from the license file. License files issued earlier do not contain it. If you
+have an active UpgradeInsurance, ask Adiscon for an updated ``license.alic``
+file before you upgrade to a new major version.
+
 For detailed renewal and reinstatement policy, see
 :ref:`upgradeinsurance-explainer`.
 
