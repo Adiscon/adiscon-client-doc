@@ -197,6 +197,12 @@ service is not affected.
 
       sc delete RSyslogWindowsAgent
 
+   The earlier removal can also leave the default configuration file
+   ``C:\ProgramData\Adiscon\RSyslogAgent\rsagent.yaml`` behind. The setup
+   program does not install while this file exists. If the file is there,
+   move it to another folder before you start the setup program again.
+   Otherwise the setup program stops a second time and names the file.
+
    If the message says that the program file exists, do not delete
    anything. Contact Adiscon support.
 
