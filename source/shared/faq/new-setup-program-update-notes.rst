@@ -178,6 +178,28 @@ service is not affected.
    An unattended update is not possible in this case. It ends without
    changing anything and refers you to the setup program's dialog.
 
+.. only:: rsyslog
+
+   Service entry left behind by an earlier removal
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   If an earlier version of rsyslog Windows Agent was removed on a system
+   that also has MonitorWare Agent, the previous setup program can leave
+   the service entry ``RSyslogWindowsAgent`` behind. The entry is stopped
+   and its program file no longer exists.
+
+   The new setup program does not install over such an entry. It names the
+   service and its program path and changes nothing. Open a command prompt
+   as an administrator, remove the entry, and start the setup program
+   again:
+
+   .. code-block:: doscon
+
+      sc delete RSyslogWindowsAgent
+
+   If the message says that the program file exists, do not delete
+   anything. Contact Adiscon support.
+
 .. only:: eventreporter
 
    Installations for a single user
