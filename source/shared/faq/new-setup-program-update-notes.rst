@@ -237,8 +237,8 @@ folders there. The previous installer accepted such folders.
 In this case the setup program asks whether it should correct the
 permissions of the folder. If you agree, administrators and SYSTEM get full
 control and Users may read and execute. This applies to the folder and
-everything in it. Own permissions on files and subfolders are lost. If a
-service or program under a user account writes to this folder, for example
+everything in it. Own permissions on files and folders below it are lost.
+If a service or program under a user account writes to this folder, for example
 log files, give it another folder or its own permission afterwards. The
 corrected permissions stay even if the update stops later.
 
